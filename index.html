@@ -5,6 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>סדנאות המעגל היהודי</title>
+  <meta name="description"
+    content="סדנאות המעגל היהודי - מגוון סדנאות חווייתיות וחינוכיות למעגל השנה: סדנת שופר, אפיית מצות, שמן זית ועוד. מותאם לגנים, בתי ספר וארגונים, ומאושר במערכת גפן." />
   <style>
     /* === הגדרות בסיס === */
     :root {
@@ -366,13 +368,13 @@
 
       workshopsData.forEach((workshop) => {
         html += `
-            <div class="card" onclick="openWorkshop('${workshop.id}')">
+            <a href="?workshop=${workshop.id}" class="card" onclick="event.preventDefault(); openWorkshop('${workshop.id}')" style="text-decoration: none; color: inherit;">
               <img src="${workshop.mainImage}" alt="${workshop.title}" class="card-img">
               <div class="card-content">
                 <div class="card-title">${workshop.title}</div>
                 <div class="card-desc">${workshop.description}</div>
               </div>
-            </div>`;
+            </a>`;
       });
       html += "</div>" + getContactHTML("לפרטים והזמנת סדנאות");
       html += '<div class="testimonials"><h2>לקוחות ממליצים</h2>';
@@ -406,7 +408,7 @@
 
       html +=
         "</div>" +
-        getContactHTML(`אהבתם את סדנת ${workshop.title}? דברו איתנו!`);
+        getContactHTML(`אהבתם את ${workshop.title}? <br> דברו איתנו!`);
       contentDiv.innerHTML = html;
       window.scrollTo(0, 0);
     }
