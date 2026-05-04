@@ -402,8 +402,8 @@
           <h3>גלריית תמונות מהסדנה:</h3>
           <div class="gallery-grid">`;
 
-      workshop.gallery.forEach((imgUrl) => {
-        html += `<img src="${imgUrl}" alt="תמונה" class="gallery-img" onclick="openLightbox('${imgUrl}')">`;
+      workshop.gallery.forEach((imgUrl, index) => {
+        html += `<img src="${imgUrl}" alt="תמונה ${index + 1} מתוך סדנת ${workshop.title}" class="gallery-img" onclick="openLightbox('${imgUrl}')" tabindex="0">`;
       });
 
       html +=
@@ -429,7 +429,7 @@
 
     function handleUrlRouting() {
       const urlParams = new URLSearchParams(window.location.search);
-      const workshopId = urlParams.get('workshop'); 
+      const workshopId = urlParams.get('workshop');
 
       if (workshopId) {
         openWorkshop(workshopId, false);
