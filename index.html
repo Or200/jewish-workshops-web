@@ -24,6 +24,12 @@
         color: var(--text-color);
       }
 
+      /* חיווי ברור למשתמשי מקלדת */
+      :focus-visible {
+        outline: 3px solid #34b7f1;
+        outline-offset: 2px;
+      }
+
       header {
         background-color: white;
         padding: 20px;
@@ -197,6 +203,8 @@
         font-weight: bold;
         cursor: pointer;
         padding: 10px;
+        background: transparent;
+        border: none;
       }
 
       /* === מודל טקסט (פופ-אפ משפטי) === */
@@ -241,6 +249,7 @@
         color: #333;
         background: white;
         border-radius: 50%;
+        border: none;
         width: 40px;
         height: 40px;
         display: flex;
@@ -332,20 +341,38 @@
       <button id="back-btn" onclick="showHomePage()">חזור לכל הסדנאות</button>
     </header>
 
-    <div class="container" id="main-content">
+    <main class="container" id="main-content">
       <!-- התוכן יוזרק לכאן דינמית -->
-    </div>
+    </main>
 
     <!-- אלמנט ה-Lightbox לתמונות -->
-    <div id="lightbox" onclick="closeLightbox()">
-      <span class="close-lightbox">&times;</span>
+    <div
+      id="lightbox"
+      onclick="closeLightbox()"
+      role="dialog"
+      aria-modal="true"
+      aria-label="תצוגת תמונה מוגדלת"
+    >
+      <button class="close-lightbox" aria-label="סגור תמונה">&times;</button>
       <img id="lightbox-img" src="" alt="תצוגה מוגדלת" />
     </div>
 
     <!-- אלמנט המודל לטקסט משפטי -->
-    <div id="text-modal" onclick="closeTextModal()">
+    <div
+      id="text-modal"
+      onclick="closeTextModal()"
+      role="dialog"
+      aria-modal="true"
+      aria-label="חלון מידע"
+    >
       <div class="text-modal-content" onclick="event.stopPropagation()">
-        <span class="close-text-modal" onclick="closeTextModal()">&times;</span>
+        <button
+          class="close-text-modal"
+          onclick="closeTextModal()"
+          aria-label="סגור חלון"
+        >
+          &times;
+        </button>
         <div id="text-modal-body">
           <!-- התוכן יוזרק לכאן דינמית -->
         </div>
@@ -618,7 +645,8 @@
           <div class="gallery-grid">`;
 
         workshop.gallery.forEach((imgUrl, index) => {
-          html += `<img src="${imgUrl}" alt="תמונה ${index + 1} מתוך סדנת ${workshop.title}" class="gallery-img" onclick="openLightbox('${imgUrl}')" tabindex="0">`;
+          // נוספה האזנה למקלדת (Enter) כדי לפתוח תמונה
+          html += `<img src="${imgUrl}" alt="תמונה ${index + 1} מתוך סדנת ${workshop.title}" class="gallery-img" onclick="openLightbox('${imgUrl}')" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox('${imgUrl}'); }">`;
         });
 
         html +=
@@ -663,6 +691,14 @@
         modal.style.display = "none";
         document.body.style.overflow = "auto"; // מחזיר גלילה לאתר
       }
+
+      /* === סגירה באמצעות מקש ה-Esc === */
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+          closeLightbox();
+          closeTextModal();
+        }
+      });
 
       function handleUrlRouting() {
         const urlParams = new URLSearchParams(window.location.search);
