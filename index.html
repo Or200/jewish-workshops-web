@@ -163,7 +163,6 @@
       object-fit: cover;
       border-radius: 8px;
       cursor: zoom-in;
-      /* רמז למשתמש שאפשר להגדיל */
     }
 
     /* === Lightbox (צפייה בתמונה מלאה) === */
@@ -197,6 +196,70 @@
       font-weight: bold;
       cursor: pointer;
       padding: 10px;
+    }
+
+    /* === מודל טקסט (פופ-אפ משפטי) === */
+    #text-modal {
+      display: none;
+      position: fixed;
+      z-index: 1001; /* מעל ההדר */
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .text-modal-content {
+      background-color: white;
+      padding: 40px;
+      border-radius: 12px;
+      max-width: 800px;
+      width: 100%;
+      max-height: 85vh; /* מאפשר גלילה אם הטקסט ארוך */
+      overflow-y: auto;
+      position: relative;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      line-height: 1.6;
+    }
+
+    .close-text-modal {
+      position: sticky;
+      top: -20px;
+      float: left; /* יישור לשמאל כי אנחנו בעברית */
+      font-size: 32px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #333;
+      background: white;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .close-text-modal:hover {
+      background: #f1f1f1;
+    }
+
+    .text-modal-content h2 {
+      margin-top: 0;
+      border-bottom: 2px solid var(--primary-color);
+      padding-bottom: 10px;
+      margin-bottom: 20px;
+    }
+
+    .text-modal-content h3 {
+      margin-top: 25px;
+      margin-bottom: 10px;
+      font-size: 18px;
     }
 
     /* === אזור צור קשר === */
@@ -269,21 +332,31 @@
     <!-- התוכן יוזרק לכאן דינמית -->
   </div>
 
-  <!-- אלמנט ה-Lightbox -->
+  <!-- אלמנט ה-Lightbox לתמונות -->
   <div id="lightbox" onclick="closeLightbox()">
     <span class="close-lightbox">&times;</span>
     <img id="lightbox-img" src="" alt="תצוגה מוגדלת" />
+  </div>
+
+  <!-- אלמנט המודל לטקסט משפטי -->
+  <div id="text-modal" onclick="closeTextModal()">
+    <div class="text-modal-content" onclick="event.stopPropagation()">
+      <span class="close-text-modal" onclick="closeTextModal()">&times;</span>
+      <div id="text-modal-body">
+        <!-- התוכן יוזרק לכאן דינמית -->
+      </div>
+    </div>
   </div>
 
   <footer
     style="text-align: center; padding: 20px; font-size: 14px; color: #666; border-top: 1px solid #ddd; margin-top: 40px; line-height: 1.6;">
     <p>© כל הזכויות שמורות ל"סדנאות המעגל היהודי". אין להעתיק או להשתמש בתכנים ובתמונות ללא אישור בכתב.</p>
     <a href="#"
-      onclick="alert('הצהרת נגישות:\nאתר זה עבר התאמות נגישות הכוללות היררכיית כותרות ותמיכה בתוסף נגישות חיצוני.\nבמידה ונתקלתם בקושי, ניתן לפנות דרך היצירת קשר באתר'); return false;"
+      onclick="openTextModal('accessibility'); return false;"
       style="color: #2c3e50; text-decoration: underline; margin: 0 10px;">הצהרת נגישות</a>
     |
     <a href="#"
-      onclick="alert('מדיניות פרטיות:\nהאתר אינו אוסף מידע אישי מזיהוי ללא הסכמת המשתמש. השימוש באתר ובתוכנו כפוף לזכויות יוצרים.'); return false;"
+      onclick="openTextModal('privacy'); return false;"
       style="color: #2c3e50; text-decoration: underline; margin: 0 10px;">מדיניות פרטיות</a>
   </footer>
 
@@ -344,6 +417,81 @@
       { name: "משפחת כהן", text: "סדנת השופר הייתה מדהימה! הילדים חזרו נרגשים." },
       { name: "בית ספר 'אלון'", text: "פעילות חינוכית, מאורגנת להפליא ומהנה מאוד." },
     ];
+
+    // --- טקסטים משפטיים ---
+    const accessibilityText = `
+      <h2>הצהרת נגישות</h2>
+      <p>זהו אתר למידע ורכישת מוצרים המשווקים על ידי ש.מ.ש פרויקטים וייבוא. אנו פועלים ככל יכולתנו על מנת להנגיש את העסק ואת אתר האינטרנט שלנו לאנשים עם מוגבלות על מנת לקדם שוויון זכויות ושקיפות כלפי אנשים עם מוגבלות.</p>
+      
+      <h3>מהות אתר אינטרנט נגיש</h3>
+      <p>אתר אינטרנט נגיש, הינו אתר המאפשר לאדם עם מוגבלות, לגלוש באותה רמת יעילות והנאה כגולשים אחרים, תוך שימוש ביכולות המערכת עליה הוא פועל ובאמצעות טכנולוגיות מסייעות לנגישות.</p>
+      
+      <h3>ביצוע התאמות הנגישות באתר האינטרנט</h3>
+      <p>התאמות הנגישות באתר בוצעו בהתאם לסימן ג: שירותי האינטרנט בתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות) התשע"ג 2013, לתקן הישראלי ת"י 5568 המבוסס על הנחיות WCAG 2.0, האתר הונגש לרמה AA ובכפוף לשינויים והתאמות שבוצעו במסמך התקן הישראלי.</p>
+      <p>האתר תומך בשימוש בטכנולוגיות מסייעות כגון תוכנות הקראת מסך, בגלישה בעזרת מקלדת על ידי שימוש במקשי ה-Tab וה-Shift+Tab למעבר בין קישורים, מקשי החיצים, מקש ה-Enter לבחירה, מקש ה-Esc ליציאה מתפריטים וחלונות, לחיצה על H או על מספר למעבר בין כותרות. האתר מותאם לדפדפנים הנפוצים, האתר מותאם לשימוש בטלפון הסלולרי. האתר מותאם לתצוגה תואמת מגוון מסכים ורזולוציות. אמצעי הניווט באתר פשוטים וברורים. תכני האתר כתובים באופן ברור, מסודר והיררכי. תוכן האתר כתוב בשפה פשוטה וברורה. למרבית התמונות באתר יש הסבר טקסטואלי חלופי (alt). אין באתר שימוש בתצוגת טקסט נע או מהבהב.<br>האתר נבדק באופן קבוע כדי להבטיח את תחזוקת נגישות האתר.</p>
+      
+      <h3>ישימות מיטבית לנגישות באתר האינטרנט</h3>
+      <p>באתר אינטרנט זה, ניתן לגלוש בצורה מיטבית ונגישה באמצעות הדפדפנים המודרניים ומומלץ להשתמש בדפדפנים הבאים: Firefox / Opera / Edge / Chrome ובתוכנות קוראות מסך NVDA / Jaws.</p>
+      <p>חשוב לציין, כי למרות מאמצינו להנגיש את כלל הדפים באתר, ולמרות פעילותינו לשפר את נגישות האתר – ייתכן שיתגלו חלקים או יכולות שלא הונגשו כראוי או שטרם הונגשו.</p>
+      <p>אם נתקלתם בבעיה בנושא נגישות באתר, נשמח אם תכתבו לנו, באמצעות פנייה לרכז הנגישות שלנו במייל yosef@raamsecurity.com<br>כדי שנוכל לטפל בבעיה בדרך הטובה ביותר, אנו ממליצים לצרף פרטים מלאים ככל שניתן.<br>אנו נעשה ככל שביכולתנו על מנת להנגיש את האתר בצורה המיטבית ולענות לפניות בצורה המקצועית והמהירה ביותר.</p>
+      
+      <h3>פרטי רכז הנגישות:</h3>
+      <p><strong>שם:</strong> יוסף <br><strong>דוא”ל:</strong> yosef@raamsecurity.com</p>
+      <p><em>הצהרת הנגישות עודכנה בתאריך: 05/05/2026</em></p>
+    `;
+
+    const privacyText = `
+      <h2>מדיניות פרטיות</h2>
+      <p>הפרטיות של המבקרים באתר שלנו היא חשובה לנו מאוד, ואנו מחויבים להגן עליה. מסמך זה מסביר כיצד נעשה שימוש במידע האישי שלכם. בהסכמתכם לשימוש שלנו בעוגיות בזמן ביקורכם הראשון באתר, אתם מאפשרים לנו להשתמש בעוגיות בכל ביקור נוסף.</p>
+      
+      <h3>איסוף מידע אישי</h3>
+      <p>באתר אנו עשויים לאסוף, לאחסן ולהשתמש בסוגי מידע אישי שונים, כגון:</p>
+      <ul style="line-height: 1.8;">
+        <li>מידע על המחשב שלכם, כולל כתובת ה-IP, מיקומכם הגיאוגרפי, סוג הדפדפן והמערכת.</li>
+        <li>מידע על ביקורכם באתר, כולל מקור ההפניה, משך הביקור, צפיות בעמודים.</li>
+        <li>פרטים שהזנתם בעת הרשמה לאתר, כמו כתובת הדוא"ל שלכם.</li>
+        <li>פרטים אישיים נוספים שתספקו לנו כגון שם, פרופיל, תמונות, תחומי עניין.</li>
+        <li>פרטי התקשרות שהזנתם כדי לקבל מאיתנו הודעות.</li>
+        <li>מידע שנאסף על הרכישות והשירותים שביצעתם באתר.</li>
+        <li>פרטים שנמסרו במכוון לפרסום באתר, כמו שם משתמש ותמונות.</li>
+        <li>מסרים שנשלחו אלינו דרך האתר או בדוא"ל.</li>
+      </ul>
+
+      <h3>שימוש במידע אישי</h3>
+      <p>אנו עשויים להשתמש במידע האישי שנמסר לנו למטרות שונות, כגון:</p>
+      <ul style="line-height: 1.8;">
+        <li>ניהול האתר והתאמה אישית של חוויית המשתמש.</li>
+        <li>אספקת מוצרים ושירותים שרכשתם באתר.</li>
+        <li>שליחת תזכורות תשלום או חשבוניות.</li>
+        <li>שליחת מסרים שיווקיים, הודעות ועדכונים לפי בקשתכם.</li>
+        <li>מתן מענה לבירורים ותלונות.</li>
+        <li>אבטחת האתר ומניעת הונאה.</li>
+      </ul>
+      <p><strong>אנו לא נשתף את המידע האישי שלכם עם צדדים שלישיים ללא הסכמתכם.</strong></p>
+
+      <h3>גילוי מידע אישי</h3>
+      <p>אנו עשויים לחשוף מידע אישי במקרים כמו:</p>
+      <ul style="line-height: 1.8;">
+        <li>חובת דיווח על פי חוק.</li>
+        <li>בקשות בית משפט או רשויות משפטיות.</li>
+        <li>למנוע הונאה או להגן על זכויותינו.</li>
+      </ul>
+
+      <h3>העברת מידע בין מדינות</h3>
+      <p>ייתכן שמידע אישי יאוחסן או יועבר למדינות שאינן בעלות חקיקה להגנת מידע כמקובל באיחוד האירופי. אתם מביעים הסכמה להעברות אלו.</p>
+
+      <h3>שמירת מידע</h3>
+      <p>אנו נשמור את המידע האישי רק כל עוד יש צורך בכך לצורך השימושים המצוינים במדיניות זו, וכנדרש על פי חוק.</p>
+
+      <h3>אבטחת המידע</h3>
+      <p>אנו נוקטים אמצעים מתאימים כדי להגן על המידע האישי שלכם מפני גישה לא מורשית. עם זאת, שידור נתונים באינטרנט עלול להיות לא בטוח לחלוטין.</p>
+
+      <h3>שינויים במדיניות</h3>
+      <p>אנו עשויים לעדכן מדיניות זו מעת לעת. תעודכן גרסה באתר, ועליכם לבדוק מדי פעם שינויים אפשריים.</p>
+
+      <h3>שימוש בעוגיות</h3>
+      <p>האתר שלנו משתמש בעוגיות כדי לשפר את חוויית השימוש. תוכלו לנהל את הגדרות העוגיות בדפדפן שלכם.</p>
+    `;
 
     const contentDiv = document.getElementById("main-content");
     const backBtn = document.getElementById("back-btn");
@@ -425,6 +573,7 @@
       window.scrollTo(0, 0);
     }
 
+    /* === פונקציות תמונות (Lightbox) === */
     function openLightbox(url) {
       const lightbox = document.getElementById("lightbox");
       const lightboxImg = document.getElementById("lightbox-img");
@@ -437,6 +586,27 @@
       const lightbox = document.getElementById("lightbox");
       lightbox.style.display = "none";
       document.body.style.overflow = "auto";
+    }
+
+    /* === פונקציות מודל טקסט משפטי === */
+    function openTextModal(type) {
+      const modal = document.getElementById("text-modal");
+      const modalBody = document.getElementById("text-modal-body");
+      
+      if (type === 'accessibility') {
+        modalBody.innerHTML = accessibilityText;
+      } else if (type === 'privacy') {
+        modalBody.innerHTML = privacyText;
+      }
+      
+      modal.style.display = "flex";
+      document.body.style.overflow = "hidden"; // מונע גלילה של רקע האתר
+    }
+
+    function closeTextModal() {
+      const modal = document.getElementById("text-modal");
+      modal.style.display = "none";
+      document.body.style.overflow = "auto"; // מחזיר גלילה לאתר
     }
 
     function handleUrlRouting() {
@@ -456,6 +626,7 @@
 
     handleUrlRouting();
   </script>
+  
   <!-- תוסף נגישות  -->
   <script src="https://cdn.enable.co.il/licenses/enable-L55077mqtwfc2b4k-0526-81898/init.js"></script>
 </body>
