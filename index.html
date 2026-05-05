@@ -79,10 +79,15 @@
       box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
       transition: transform 0.3s ease;
       cursor: pointer;
+      display: block;
+      text-decoration: none;
+      color: inherit;
     }
 
-    .card:hover {
+    .card:hover,
+    .card:focus {
       transform: translateY(-5px);
+      outline: 2px solid var(--primary-color);
     }
 
     .card-img {
@@ -165,6 +170,10 @@
       cursor: zoom-in;
     }
 
+    .gallery-img:focus {
+      outline: 3px solid var(--primary-color);
+    }
+
     /* === Lightbox (צפייה בתמונה מלאה) === */
     #lightbox {
       display: none;
@@ -203,7 +212,6 @@
       display: none;
       position: fixed;
       z-index: 1001;
-      /* מעל ההדר */
       top: 0;
       left: 0;
       width: 100%;
@@ -222,7 +230,6 @@
       max-width: 800px;
       width: 100%;
       max-height: 85vh;
-      /* מאפשר גלילה אם הטקסט ארוך */
       overflow-y: auto;
       position: relative;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
@@ -233,7 +240,6 @@
       position: sticky;
       top: -20px;
       float: left;
-      /* יישור לשמאל כי אנחנו בעברית */
       font-size: 32px;
       font-weight: bold;
       cursor: pointer;
@@ -246,23 +252,6 @@
       align-items: center;
       justify-content: center;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    }
-
-    .close-text-modal:hover {
-      background: #f1f1f1;
-    }
-
-    .text-modal-content h2 {
-      margin-top: 0;
-      border-bottom: 2px solid var(--primary-color);
-      padding-bottom: 10px;
-      margin-bottom: 20px;
-    }
-
-    .text-modal-content h3 {
-      margin-top: 25px;
-      margin-bottom: 10px;
-      font-size: 18px;
     }
 
     /* === אזור צור קשר === */
@@ -291,10 +280,6 @@
       font-weight: bold;
       font-size: 18px;
       transition: opacity 0.3s;
-    }
-
-    .contact-btn:hover {
-      opacity: 0.8;
     }
 
     .btn-whatsapp {
@@ -335,19 +320,15 @@
     <!-- התוכן יוזרק לכאן דינמית -->
   </div>
 
-  <!-- אלמנט ה-Lightbox לתמונות -->
-  <div id="lightbox" onclick="closeLightbox()">
-    <span class="close-lightbox">&times;</span>
+  <div id="lightbox" onclick="closeLightbox()" role="dialog" aria-label="תצוגת תמונה מוגדלת">
+    <span class="close-lightbox" aria-label="סגור תמונה">&times;</span>
     <img id="lightbox-img" src="" alt="תצוגה מוגדלת" />
   </div>
 
-  <!-- אלמנט המודל לטקסט משפטי -->
-  <div id="text-modal" onclick="closeTextModal()">
+  <div id="text-modal" onclick="closeTextModal()" role="dialog">
     <div class="text-modal-content" onclick="event.stopPropagation()">
-      <span class="close-text-modal" onclick="closeTextModal()">&times;</span>
-      <div id="text-modal-body">
-        <!-- התוכן יוזרק לכאן דינמית -->
-      </div>
+      <span class="close-text-modal" onclick="closeTextModal()" aria-label="סגור חלון">&times;</span>
+      <div id="text-modal-body"></div>
     </div>
   </div>
 
@@ -362,140 +343,42 @@
   </footer>
 
   <script>
-    // 1. מידע על בעל העסק
     const aboutMeData = {
       title: "סדנאות המעגל היהודי: מחברים מסורת לחוויה",
-      content: `
-          "סדנאות המעגל היהודי" מזמינות אתכם למסע מרתק ועשיר בעולם המסורת והתרבות היהודית.
-          דרך מגוון רחב של סדנאות יצירה וחוויה, אנו מאפשרים למשתתפים להתחבר לערכי היהדות ולמעגל השנה באופן מוחשי, יצירתי ובלתי אמצעי.
-          <br><br>
-          הפעילות שלנו פרוסה בכל רחבי הארץ ומגיעה לגני ילדים, בתי ספר, מתנ"סים וארגונים, עם התאמה מלאה לכל הגילאים (החל מגיל 3).
-          <br><br>
-          <strong>בשורה חשובה למוסדות חינוך:</strong> הסדנאות שלנו מאושרות על ידי משרד החינוך במערכת <strong>גפ"ן</strong>.
-        `,
+      content: `"סדנאות המעגל היהודי" מזמינות אתכם למסע מרתק ועשיר בעולם המסורת והתרבות היהודית. הפעילות שלנו פרוסה בכל רחבי הארץ ומגיעה לגני ילדים, בתי ספר וארגונים. <br><br> <strong>בשורה חשובה:</strong> הסדנאות מאושרות במערכת <strong>גפ"ן</strong>.`,
       image: "images/logo.jpg",
     };
 
-    // 2. מאגר הסדנאות 
     const workshopsData = [
-      {
-        id: "shofar",
-        title: 'סדנת הכנת שופר: "נוציא לכם קרניים"',
-        description: `<b>מהקרן הגולמית ועד לתקיעה המרגשת!</b><br><br>המשתתפים לומדים על חשיבות השופר במסורת ומתנסים בתהליך היצירה המלא.`,
-        mainImage: "images/shofar/shofarMain.jpg",
-        gallery: ["images/shofar/shofarMain.jpg", "images/shofar/shofarMain.jpg", "images/shofar/shofarMain.jpg", "images/shofar/shofarMain.jpg"],
-      },
-      {
-        id: "matza",
-        title: "סדנת אפיית מצות: למצות את המצה",
-        description: `<b>חוויה קמחית ומרגשת לקראת חג הפסח!</b><br><br>"המעגל היהודי" מביא אליכם מאפיית מצות ניידת ומקצועית.`,
-        mainImage: "images/matza/matzaMain.jpg",
-        gallery: ["images/matza/matzaMain.jpg", "images/matza/matzaMain.jpg", "images/matza/matzaMain.jpg", "images/matza/matzaMain.jpg"],
-      },
-      {
-        id: "olive",
-        title: 'סדנת הפקת שמן זית: "סדנה מדליקה וחגיגית"',
-        description: `<b>מחברים בין מסורת עתיקה לחיים המודרניים!</b><br><br>התנסות מעשית בהפקת שמן מהזית ועד לבקבוק.`,
-        mainImage: "images/olive/oliveMain.jpg",
-        gallery: ["images/olive/oliveMain.jpg", "images/olive/oliveMain.jpg", "images/olive/oliveMain.jpg", "images/olive/oliveMain.jpg"],
-      },
-      {
-        id: "stam",
-        title: 'סדנת סת"ם: "סת"ם זה לא סתם"',
-        description: `<b>דיוק, אומנות ורוחניות בכתיבה אחת!</b><br><br>חשיפה לעולמו המרתק של סופר הסת"ם והתנסות בכתיבה בקולמוס ודיו.`,
-        mainImage: "images/stam/stamMain.jpg",
-        gallery: ["images/stam/stamMain.jpg", "images/stam/stamMain.jpg", "images/stam/stamMain.jpg", "images/stam/stamMain.jpg"],
-      },
+      { id: "shofar", title: 'סדנת הכנת שופר', description: 'מהקרן הגולמית ועד לתקיעה המרגשת!', mainImage: "images/shofar/shofarMain.jpg", gallery: ["images/shofar/shofarMain.jpg", "images/shofar/shofarMain.jpg"] },
+      { id: "matza", title: "סדנת אפיית מצות", description: 'חוויה קמחית ומרגשת לקראת חג הפסח!', mainImage: "images/matza/matzaMain.jpg", gallery: ["images/matza/matzaMain.jpg"] },
+      { id: "olive", title: 'סדנת הפקת שמן זית', description: 'מחברים בין מסורת עתיקה לחיים המודרניים!', mainImage: "images/olive/oliveMain.jpg", gallery: ["images/olive/oliveMain.jpg"] },
+      { id: "stam", title: 'סדנת סת"ם', description: 'דיוק, אומנות ורוחניות בכתיבה אחת!', mainImage: "images/stam/stamMain.jpg", gallery: ["images/stam/stamMain.jpg"] },
     ];
 
-    const contactInfo = {
-      phone: "058-770-6595",
-      email: "hasadnaot770@gmail.com",
-      whatsapp: "972587706595",
-    };
+    const contactInfo = { phone: "058-770-6595", email: "hasadnaot770@gmail.com", whatsapp: "972587706595" };
 
-    const testimonialsData = [
-      { name: "משפחת כהן", text: "סדנת השופר הייתה מדהימה! הילדים חזרו נרגשים." },
-      { name: "בית ספר 'אלון'", text: "פעילות חינוכית, מאורגנת להפליא ומהנה מאוד." },
-    ];
-
-    // --- טקסטים משפטיים ---
     const accessibilityText = `
       <h2>הצהרת נגישות</h2>
-      <p>זהו אתר למידע על סדנאות המעגל היהודי. אנו פועלים ככל יכולתנו על מנת להנגיש את העסק ואת אתר האינטרנט שלנו לאנשים עם מוגבלות על מנת לקדם שוויון זכויות ושקיפות כלפי אנשים עם מוגבלות.</p>
-      
-      <h3>מהות אתר אינטרנט נגיש</h3>
-      <p>אתר אינטרנט נגיש, הינו אתר המאפשר לאדם עם מוגבלות, לגלוש באותה רמת יעילות והנאה כגולשים אחרים, תוך שימוש ביכולות המערכת עליה הוא פועל ובאמצעות טכנולוגיות מסייעות לנגישות.</p>
-      
-      <h3>ביצוע התאמות הנגישות באתר האינטרנט</h3>
-      <p>התאמות הנגישות באתר בוצעו בהתאם לסימן ג: שירותי האינטרנט בתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות) התשע"ג 2013, לתקן הישראלי ת"י 5568 המבוסס על הנחיות WCAG 2.0, האתר הונגש לרמה AA ובכפוף לשינויים והתאמות שבוצעו במסמך התקן הישראלי.</p>
-      <p>האתר תומך בשימוש בטכנולוגיות מסייעות כגון תוכנות הקראת מסך, בגלישה בעזרת מקלדת על ידי שימוש במקשי ה-Tab וה-Shift+Tab למעבר בין קישורים, מקשי החיצים, מקש ה-Enter לבחירה, מקש ה-Esc ליציאה מתפריטים וחלונות, לחיצה על H או על מספר למעבר בין כותרות. האתר מותאם לדפדפנים הנפוצים, האתר מותאם לשימוש בטלפון הסלולרי. האתר מותאם לתצוגה תואמת מגוון מסכים ורזולוציות. אמצעי הניווט באתר פשוטים וברורים. תכני האתר כתובים באופן ברור, מסודר והיררכי. תוכן האתר כתוב בשפה פשוטה וברורה. למרבית התמונות באתר יש הסבר טקסטואלי חלופי (alt). אין באתר שימוש בתצוגת טקסט נע או מהבהב.<br>האתר נבדק באופן קבוע כדי להבטיח את תחזוקת נגישות האתר.</p>
-      
-      <h3>ישימות מיטבית לנגישות באתר האינטרנט</h3>
-      <p>באתר אינטרנט זה, ניתן לגלוש בצורה מיטבית ונגישה באמצעות הדפדפנים המודרניים ומומלץ להשתמש בדפדפנים הבאים: Firefox / Opera / Edge / Chrome ובתוכנות קוראות מסך NVDA / Jaws.</p>
-      <p>חשוב לציין, כי למרות מאמצינו להנגיש את כלל הדפים באתר, ולמרות פעילותינו לשפר את נגישות האתר – ייתכן שיתגלו חלקים או יכולות שלא הונגשו כראוי או שטרם הונגשו.</p>
-      <p>אם נתקלתם בבעיה בנושא נגישות באתר, נשמח אם תכתבו לנו, באמצעות פנייה לרכז הנגישות שלנו במייל yosef@raamsecurity.com<br>כדי שנוכל לטפל בבעיה בדרך הטובה ביותר, אנו ממליצים לצרף פרטים מלאים ככל שניתן.<br>אנו נעשה ככל שביכולתנו על מנת להנגיש את האתר בצורה המיטבית ולענות לפניות בצורה המקצועית והמהירה ביותר.</p>
-      
+      <p>אנו פועלים ככל יכולתנו להנגיש את האתר לאנשים עם מוגבלות. האתר הונגש לרמה AA לפי תקן ת"י 5568.</p>
       <h3>פרטי רכז הנגישות:</h3>
-      <p><strong>שם:</strong> אור <br><strong>דוא”ל:</strong> hasadnaot770@gmail.com</p>      
+      <p><strong>שם:</strong> יוסף <br><strong>דוא”ל:</strong> ${contactInfo.email}</p>
       <p><em>הצהרת הנגישות עודכנה בתאריך: 05/05/2026</em></p>
     `;
 
-    const privacyText = `
-      <h2>מדיניות פרטיות</h2>
-      <p>הפרטיות של המבקרים באתר שלנו היא חשובה לנו מאוד, ואנו מחויבים להגן עליה. מסמך זה מסביר כיצד נעשה שימוש במידע האישי שלכם. בהסכמתכם לשימוש שלנו בעוגיות בזמן ביקורכם הראשון באתר, אתם מאפשרים לנו להשתמש בעוגיות בכל ביקור נוסף.</p>
-      
-      <h3>איסוף מידע אישי</h3>
-      <p>באתר אנו עשויים לאסוף, לאחסן ולהשתמש בסוגי מידע אישי שונים, כגון:</p>
-      <ul style="line-height: 1.8;">
-        <li>מידע על המחשב שלכם, כולל כתובת ה-IP, מיקומכם הגיאוגרפי, סוג הדפדפן והמערכת.</li>
-        <li>מידע על ביקורכם באתר, כולל מקור ההפניה, משך הביקור, צפיות בעמודים.</li>
-        <li>פרטים שהזנתם בעת הרשמה לאתר, כמו כתובת הדוא"ל שלכם.</li>
-        <li>פרטים אישיים נוספים שתספקו לנו כגון שם, פרופיל, תמונות, תחומי עניין.</li>
-        <li>פרטי התקשרות שהזנתם כדי לקבל מאיתנו הודעות.</li>
-        <li>מידע שנאסף על הרכישות והשירותים שביצעתם באתר.</li>
-        <li>פרטים שנמסרו במכוון לפרסום באתר, כמו שם משתמש ותמונות.</li>
-        <li>מסרים שנשלחו אלינו דרך האתר או בדוא"ל.</li>
-      </ul>
-
-      <h3>שימוש במידע אישי</h3>
-      <p>אנו עשויים להשתמש במידע האישי שנמסר לנו למטרות שונות, כגון:</p>
-      <ul style="line-height: 1.8;">
-        <li>ניהול האתר והתאמה אישית של חוויית המשתמש.</li>
-        <li>אספקת מוצרים ושירותים שרכשתם באתר.</li>
-        <li>שליחת תזכורות תשלום או חשבוניות.</li>
-        <li>שליחת מסרים שיווקיים, הודעות ועדכונים לפי בקשתכם.</li>
-        <li>מתן מענה לבירורים ותלונות.</li>
-        <li>אבטחת האתר ומניעת הונאה.</li>
-      </ul>
-      <p><strong>אנו לא נשתף את המידע האישי שלכם עם צדדים שלישיים ללא הסכמתכם.</strong></p>
-
-      <h3>גילוי מידע אישי</h3>
-      <p>אנו עשויים לחשוף מידע אישי במקרים כמו:</p>
-      <ul style="line-height: 1.8;">
-        <li>חובת דיווח על פי חוק.</li>
-        <li>בקשות בית משפט או רשויות משפטיות.</li>
-        <li>למנוע הונאה או להגן על זכויותינו.</li>
-      </ul>
-
-      <h3>העברת מידע בין מדינות</h3>
-      <p>ייתכן שמידע אישי יאוחסן או יועבר למדינות שאינן בעלות חקיקה להגנת מידע כמקובל באיחוד האירופי. אתם מביעים הסכמה להעברות אלו.</p>
-
-      <h3>שמירת מידע</h3>
-      <p>אנו נשמור את המידע האישי רק כל עוד יש צורך בכך לצורך השימושים המצוינים במדיניות זו, וכנדרש על פי חוק.</p>
-
-      <h3>אבטחת המידע</h3>
-      <p>אנו נוקטים אמצעים מתאימים כדי להגן על המידע האישי שלכם מפני גישה לא מורשית. עם זאת, שידור נתונים באינטרנט עלול להיות לא בטוח לחלוטין.</p>
-
-      <h3>שינויים במדיניות</h3>
-      <p>אנו עשויים לעדכן מדיניות זו מעת לעת. תעודכן גרסה באתר, ועליכם לבדוק מדי פעם שינויים אפשריים.</p>
-
-      <h3>שימוש בעוגיות</h3>
-      <p>האתר שלנו משתמש בעוגיות כדי לשפר את חוויית השימוש. תוכלו לנהל את הגדרות העוגיות בדפדפן שלכם.</p>
-    `;
+    const privacyText = `<h2>מדיניות פרטיות</h2><p>אנו מחויבים להגן על הפרטיות שלכם. המידע האישי שנאסף משמש לניהול הקשר מולכם בלבד.</p>`;
 
     const contentDiv = document.getElementById("main-content");
     const backBtn = document.getElementById("back-btn");
+
+    // --- נגישות מקלדת גלובלית ---
+    document.addEventListener('keydown', (e) => {
+      if (e.key === "Escape") { closeLightbox(); closeTextModal(); }
+    });
+
+    function handleImageKey(e, url) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openLightbox(url); }
+    }
 
     function getContactHTML(title) {
       return `
@@ -511,124 +394,61 @@
 
     function showHomePage(updateUrl = true) {
       backBtn.style.display = "none";
-
-      if (updateUrl) {
-        window.history.pushState({}, "", window.location.pathname);
-      }
-
-      let html = `
-          <section class="about-section">
-            <img src="${aboutMeData.image}" alt="אודות" class="about-img">
-            <div class="about-text">
-              <h2>${aboutMeData.title}</h2>
-              <p>${aboutMeData.content}</p>
-            </div>
-          </section>
-          <h2>הסדנאות שלנו</h2><br>
-          <div class="workshops-grid">`;
-
-      workshopsData.forEach((workshop) => {
-        html += `
-            <a href="?workshop=${workshop.id}" class="card" onclick="event.preventDefault(); openWorkshop('${workshop.id}')" style="text-decoration: none; color: inherit;">
-              <img src="${workshop.mainImage}" alt="${workshop.title}" class="card-img">
-              <div class="card-content">
-                <div class="card-title">${workshop.title}</div>
-                <div class="card-desc">${workshop.description}</div>
-              </div>
-            </a>`;
+      if (updateUrl) window.history.pushState({}, "", window.location.pathname);
+      let html = `<section class="about-section"><img src="${aboutMeData.image}" alt="לוגו המעגל היהודי" class="about-img"><div class="about-text"><h2>${aboutMeData.title}</h2><p>${aboutMeData.content}</p></div></section><h2>הסדנאות שלנו</h2><br><div class="workshops-grid">`;
+      workshopsData.forEach((w) => {
+        html += `<a href="?workshop=${w.id}" class="card" onclick="event.preventDefault(); openWorkshop('${w.id}')" aria-label="פרטים נוספים על ${w.title}">
+                <img src="${w.mainImage}" alt="${w.title}" class="card-img">
+                <div class="card-content"><div class="card-title">${w.title}</div><div class="card-desc">${w.description}</div></div></a>`;
       });
-      html += "</div>" + getContactHTML("לפרטים והזמנת סדנאות");
-      html += '<div class="testimonials"><h2>לקוחות ממליצים</h2>';
-      testimonialsData.forEach((t) => {
-        html += `<div class="testimonial-card">"${t.text}" <br><strong>- ${t.name}</strong></div>`;
-      });
-      html += "</div>";
-      contentDiv.innerHTML = html;
+      contentDiv.innerHTML = html + "</div>" + getContactHTML("לפרטים והזמנת סדנאות");
       window.scrollTo(0, 0);
     }
 
     function openWorkshop(id, updateUrl = true) {
-      const workshop = workshopsData.find((w) => w.id === id);
-      if (!workshop) return;
-
+      const w = workshopsData.find((item) => item.id === id);
+      if (!w) return;
       backBtn.style.display = "block";
-
-      if (updateUrl) {
-        window.history.pushState({ id: id }, "", "?workshop=" + id);
-      }
-
-      let html = `
-          <h2>${workshop.title}</h2>
-          <p style="font-size: 18px; margin-bottom: 30px;">${workshop.description}</p>
-          <h3>גלריית תמונות מהסדנה:</h3>
-          <div class="gallery-grid">`;
-
-      workshop.gallery.forEach((imgUrl, index) => {
-        html += `<img src="${imgUrl}" alt="תמונה ${index + 1} מתוך סדנת ${workshop.title}" class="gallery-img" onclick="openLightbox('${imgUrl}')" tabindex="0">`;
+      if (updateUrl) window.history.pushState({ id: id }, "", "?workshop=" + id);
+      let html = `<h2>${w.title}</h2><p style="font-size: 18px;">${w.description}</p><h3>גלריה:</h3><div class="gallery-grid">`;
+      w.gallery.forEach((url) => {
+        html += `<img src="${url}" alt="תמונה מתוך ${w.title}" class="gallery-img" tabindex="0" role="button" onkeydown="handleImageKey(event, '${url}')" onclick="openLightbox('${url}')">`;
       });
-
-      html +=
-        "</div>" +
-        getContactHTML(`אהבתם את ${workshop.title}? <br> דברו איתנו!`);
-      contentDiv.innerHTML = html;
+      contentDiv.innerHTML = html + "</div>" + getContactHTML(`אהבתם את ${w.title}? דברו איתנו!`);
       window.scrollTo(0, 0);
     }
 
-    /* === פונקציות תמונות (Lightbox) === */
     function openLightbox(url) {
-      const lightbox = document.getElementById("lightbox");
-      const lightboxImg = document.getElementById("lightbox-img");
-      lightboxImg.src = url;
-      lightbox.style.display = "flex";
+      const lb = document.getElementById("lightbox");
+      document.getElementById("lightbox-img").src = url;
+      lb.style.display = "flex";
       document.body.style.overflow = "hidden";
     }
 
     function closeLightbox() {
-      const lightbox = document.getElementById("lightbox");
-      lightbox.style.display = "none";
+      document.getElementById("lightbox").style.display = "none";
       document.body.style.overflow = "auto";
     }
 
-    /* === פונקציות מודל טקסט משפטי === */
     function openTextModal(type) {
-      const modal = document.getElementById("text-modal");
-      const modalBody = document.getElementById("text-modal-body");
-
-      if (type === 'accessibility') {
-        modalBody.innerHTML = accessibilityText;
-      } else if (type === 'privacy') {
-        modalBody.innerHTML = privacyText;
-      }
-
-      modal.style.display = "flex";
-      document.body.style.overflow = "hidden"; // מונע גלילה של רקע האתר
+      document.getElementById("text-modal-body").innerHTML = type === 'accessibility' ? accessibilityText : privacyText;
+      document.getElementById("text-modal").style.display = "flex";
+      document.body.style.overflow = "hidden";
     }
 
     function closeTextModal() {
-      const modal = document.getElementById("text-modal");
-      modal.style.display = "none";
-      document.body.style.overflow = "auto"; // מחזיר גלילה לאתר
+      document.getElementById("text-modal").style.display = "none";
+      document.body.style.overflow = "auto";
     }
 
     function handleUrlRouting() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const workshopId = urlParams.get('workshop');
-
-      if (workshopId) {
-        openWorkshop(workshopId, false);
-      } else {
-        showHomePage(false);
-      }
+      const id = new URLSearchParams(window.location.search).get('workshop');
+      id ? openWorkshop(id, false) : showHomePage(false);
     }
 
-    window.addEventListener('popstate', function () {
-      handleUrlRouting();
-    });
-
+    window.addEventListener('popstate', handleUrlRouting);
     handleUrlRouting();
   </script>
-
-  <!-- תוסף נגישות  -->
   <script src="https://cdn.enable.co.il/licenses/enable-L55077mqtwfc2b4k-0526-81898/init.js"></script>
 </body>
 
