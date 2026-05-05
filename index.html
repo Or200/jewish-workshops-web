@@ -202,7 +202,8 @@
     #text-modal {
       display: none;
       position: fixed;
-      z-index: 1001; /* מעל ההדר */
+      z-index: 1001;
+      /* מעל ההדר */
       top: 0;
       left: 0;
       width: 100%;
@@ -220,17 +221,19 @@
       border-radius: 12px;
       max-width: 800px;
       width: 100%;
-      max-height: 85vh; /* מאפשר גלילה אם הטקסט ארוך */
+      max-height: 85vh;
+      /* מאפשר גלילה אם הטקסט ארוך */
       overflow-y: auto;
       position: relative;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
       line-height: 1.6;
     }
 
     .close-text-modal {
       position: sticky;
       top: -20px;
-      float: left; /* יישור לשמאל כי אנחנו בעברית */
+      float: left;
+      /* יישור לשמאל כי אנחנו בעברית */
       font-size: 32px;
       font-weight: bold;
       cursor: pointer;
@@ -242,9 +245,9 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     }
-    
+
     .close-text-modal:hover {
       background: #f1f1f1;
     }
@@ -351,12 +354,10 @@
   <footer
     style="text-align: center; padding: 20px; font-size: 14px; color: #666; border-top: 1px solid #ddd; margin-top: 40px; line-height: 1.6;">
     <p>© כל הזכויות שמורות ל"סדנאות המעגל היהודי". אין להעתיק או להשתמש בתכנים ובתמונות ללא אישור בכתב.</p>
-    <a href="#"
-      onclick="openTextModal('accessibility'); return false;"
+    <a href="#" onclick="openTextModal('accessibility'); return false;"
       style="color: #2c3e50; text-decoration: underline; margin: 0 10px;">הצהרת נגישות</a>
     |
-    <a href="#"
-      onclick="openTextModal('privacy'); return false;"
+    <a href="#" onclick="openTextModal('privacy'); return false;"
       style="color: #2c3e50; text-decoration: underline; margin: 0 10px;">מדיניות פרטיות</a>
   </footer>
 
@@ -421,7 +422,7 @@
     // --- טקסטים משפטיים ---
     const accessibilityText = `
       <h2>הצהרת נגישות</h2>
-      <p>זהו אתר למידע ורכישת מוצרים המשווקים על ידי ש.מ.ש פרויקטים וייבוא. אנו פועלים ככל יכולתנו על מנת להנגיש את העסק ואת אתר האינטרנט שלנו לאנשים עם מוגבלות על מנת לקדם שוויון זכויות ושקיפות כלפי אנשים עם מוגבלות.</p>
+      <p>זהו אתר למידע על סדנאות המעגל היהודי. אנו פועלים ככל יכולתנו על מנת להנגיש את העסק ואת אתר האינטרנט שלנו לאנשים עם מוגבלות על מנת לקדם שוויון זכויות ושקיפות כלפי אנשים עם מוגבלות.</p>
       
       <h3>מהות אתר אינטרנט נגיש</h3>
       <p>אתר אינטרנט נגיש, הינו אתר המאפשר לאדם עם מוגבלות, לגלוש באותה רמת יעילות והנאה כגולשים אחרים, תוך שימוש ביכולות המערכת עליה הוא פועל ובאמצעות טכנולוגיות מסייעות לנגישות.</p>
@@ -436,7 +437,7 @@
       <p>אם נתקלתם בבעיה בנושא נגישות באתר, נשמח אם תכתבו לנו, באמצעות פנייה לרכז הנגישות שלנו במייל yosef@raamsecurity.com<br>כדי שנוכל לטפל בבעיה בדרך הטובה ביותר, אנו ממליצים לצרף פרטים מלאים ככל שניתן.<br>אנו נעשה ככל שביכולתנו על מנת להנגיש את האתר בצורה המיטבית ולענות לפניות בצורה המקצועית והמהירה ביותר.</p>
       
       <h3>פרטי רכז הנגישות:</h3>
-      <p><strong>שם:</strong> יוסף <br><strong>דוא”ל:</strong> yosef@raamsecurity.com</p>
+      <p><strong>שם:</strong> אור <br><strong>דוא”ל:</strong> hasadnaot770@gmail.com</p>      
       <p><em>הצהרת הנגישות עודכנה בתאריך: 05/05/2026</em></p>
     `;
 
@@ -592,13 +593,13 @@
     function openTextModal(type) {
       const modal = document.getElementById("text-modal");
       const modalBody = document.getElementById("text-modal-body");
-      
+
       if (type === 'accessibility') {
         modalBody.innerHTML = accessibilityText;
       } else if (type === 'privacy') {
         modalBody.innerHTML = privacyText;
       }
-      
+
       modal.style.display = "flex";
       document.body.style.overflow = "hidden"; // מונע גלילה של רקע האתר
     }
@@ -626,7 +627,7 @@
 
     handleUrlRouting();
   </script>
-  
+
   <!-- תוסף נגישות  -->
   <script src="https://cdn.enable.co.il/licenses/enable-L55077mqtwfc2b4k-0526-81898/init.js"></script>
 </body>
