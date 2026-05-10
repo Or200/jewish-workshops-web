@@ -4,10 +4,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>סדנאות המעגל היהודי</title>
-    <link rel="icon" type="image/x-icon" href="/images/logo.jpg">
-    <meta name="description" content="סדנאות המעגל היהודי - מגוון סדנאות חווייתיות וחינוכיות למעגל השנה..." />
+    <link rel="icon" type="image/x-icon" href="/images/logo.jpg" />
+    <meta
+      name="description"
+      content="סדנאות המעגל היהודי - מגוון סדנאות חווייתיות וחינוכיות למעגל השנה"
+    />
     <style>
-      /* === הגדרות בסיס === */
       :root {
         --primary-color: #2c3e50;
         --text-color: #333;
@@ -20,7 +22,6 @@
         padding: 0;
         background-color: var(--bg-color);
         color: var(--text-color);
-        transition: direction 0.3s ease; /* מעבר חלק בשינוי כיווניות */
       }
 
       :focus-visible {
@@ -39,6 +40,7 @@
         display: flex;
         justify-content: space-between;
         align-items: center;
+        gap: 10px;
       }
 
       h1, h2, h3 {
@@ -56,11 +58,12 @@
         cursor: pointer;
       }
 
-      /* === כפתורים בהדר === */
+      /* === כפתורי הדר === */
       .header-actions {
         display: flex;
-        gap: 10px;
         align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
       }
 
       #back-btn {
@@ -74,22 +77,23 @@
       }
 
       /* כפתור החלפת שפה */
-      .lang-switch-btn {
-        padding: 8px 15px;
-        background-color: #eee;
+      #lang-btn {
+        padding: 8px 16px;
+        background-color: transparent;
         color: var(--primary-color);
-        border: 1px solid #ccc;
+        border: 2px solid var(--primary-color);
         border-radius: 5px;
-        font-size: 14px;
+        font-size: 15px;
         font-weight: bold;
-        transition: background 0.2s;
+        transition: background-color 0.2s, color 0.2s;
       }
 
-      .lang-switch-btn:hover {
-        background-color: #ddd;
+      #lang-btn:hover {
+        background-color: var(--primary-color);
+        color: white;
       }
 
-      /* === תצוגת קלפי הסדנאות === */
+      /* === קלפי סדנאות === */
       .workshops-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -132,7 +136,7 @@
         line-height: 1.5;
       }
 
-      /* === אזור אודות === */
+      /* === אודות === */
       .about-section {
         display: flex;
         align-items: center;
@@ -171,9 +175,12 @@
           width: 180px;
           height: 180px;
         }
+        header h1 {
+          font-size: 18px;
+        }
       }
 
-      /* === תצוגת סדנה פנימית (גלריה) === */
+      /* === גלריה === */
       .gallery-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -253,13 +260,10 @@
         line-height: 1.6;
       }
 
-      /* שינוי המיקום של כפתור הסגירה מותאם לכיווניות */
-      html[dir="rtl"] .close-text-modal { float: left; }
-      html[dir="ltr"] .close-text-modal { float: right; }
-
       .close-text-modal {
         position: sticky;
         top: -20px;
+        float: left;
         font-size: 32px;
         font-weight: bold;
         cursor: pointer;
@@ -292,7 +296,7 @@
         font-size: 18px;
       }
 
-      /* === אזור צור קשר === */
+      /* === צור קשר === */
       .contact-section {
         background: white;
         padding: 40px 20px;
@@ -325,10 +329,10 @@
       }
 
       .btn-whatsapp { background-color: #25d366; }
-      .btn-phone { background-color: #34b7f1; }
-      .btn-email { background-color: #ea4335; }
+      .btn-phone    { background-color: #34b7f1; }
+      .btn-email    { background-color: #ea4335; }
 
-      /* === אזור ממליצים === */
+      /* === ממליצים === */
       .testimonials {
         margin-top: 60px;
       }
@@ -337,252 +341,179 @@
         background: white;
         padding: 20px;
         border-radius: 8px;
+        border-right: 4px solid var(--primary-color);
         margin-bottom: 15px;
         font-style: italic;
       }
 
-      html[dir="rtl"] .testimonial-card { border-right: 4px solid var(--primary-color); }
-      html[dir="ltr"] .testimonial-card { border-left: 4px solid var(--primary-color); }
+      /* מסך טעינה */
+      #loading {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 60vh;
+        font-size: 20px;
+        color: #999;
+      }
     </style>
   </head>
 
   <body>
     <header>
-      <h1 id="header-title" data-i18n="siteTitle">סדנאות המעגל היהודי</h1>
+      <h1>סדנאות המעגל היהודי</h1>
       <div class="header-actions">
-        <button id="back-btn" onclick="showHomePage()" data-i18n="backBtn">חזור לכל הסדנאות</button>
-        <button class="lang-switch-btn" onclick="toggleLanguage()" id="lang-btn">English</button>
+        <button id="back-btn" onclick="showHomePage()">...</button>
+        <button id="lang-btn" onclick="switchLang()">English</button>
       </div>
     </header>
 
     <main class="container" id="main-content">
-      </main>
+      <div id="loading">טוען...</div>
+    </main>
 
-    <div id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true" aria-label="תצוגת תמונה מוגדלת">
-      <button class="close-lightbox" aria-label="סגור תמונה">&times;</button>
-      <img id="lightbox-img" src="" alt="תצוגה מוגדלת" />
+    <!-- Lightbox -->
+    <div id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true">
+      <button class="close-lightbox" aria-label="Close">&times;</button>
+      <img id="lightbox-img" src="" alt="" />
     </div>
 
-    <div id="text-modal" onclick="closeTextModal()" role="dialog" aria-modal="true" aria-label="חלון מידע">
+    <!-- מודל טקסט -->
+    <div id="text-modal" onclick="closeTextModal()" role="dialog" aria-modal="true">
       <div class="text-modal-content" onclick="event.stopPropagation()">
-        <button class="close-text-modal" onclick="closeTextModal()" aria-label="סגור חלון">&times;</button>
+        <button class="close-text-modal" onclick="closeTextModal()">&times;</button>
         <div id="text-modal-body"></div>
       </div>
     </div>
 
-    <footer style="text-align: center; padding: 20px; font-size: 14px; color: #666; border-top: 1px solid #ddd; margin-top: 40px; line-height: 1.6;">
-      <p id="footer-rights" data-i18n="footerRights">© כל הזכויות שמורות ל"סדנאות המעגל היהודי". אין להעתיק או להשתמש בתכנים ובתמונות ללא אישור בכתב.</p>
-      <a href="#" onclick="openTextModal('accessibility'); return false;" style="color: #2c3e50; text-decoration: underline; margin: 0 10px" data-i18n="accessibilityLink">הצהרת נגישות</a>
+    <footer
+      style="
+        text-align: center;
+        padding: 20px;
+        font-size: 14px;
+        color: #666;
+        border-top: 1px solid #ddd;
+        margin-top: 40px;
+        line-height: 1.6;
+      "
+    >
+      <p id="footer-copyright"></p>
+      <a href="#" onclick="openTextModal('accessibility'); return false;"
+        style="color: #2c3e50; text-decoration: underline; margin: 0 10px"
+        id="footer-accessibility"></a>
       |
-      <a href="#" onclick="openTextModal('privacy'); return false;" style="color: #2c3e50; text-decoration: underline; margin: 0 10px" data-i18n="privacyLink">מדיניות פרטיות</a>
+      <a href="#" onclick="openTextModal('privacy'); return false;"
+        style="color: #2c3e50; text-decoration: underline; margin: 0 10px"
+        id="footer-privacy"></a>
     </footer>
 
+    <!-- קודם i18n, אחר-כך הלוגיקה -->
+    <script src="/i18n.js"></script>
     <script>
-      /* =========================================================================
-         1. מאגר התרגומים (i18n Data) - מופרד ונקי לניהול קל
-         ========================================================================= */
-      const translations = {
-        he: {
-          siteTitle: "סדנאות המעגל היהודי",
-          backBtn: "חזור לכל הסדנאות",
-          switchLangBtn: "English",
-          footerRights: '© כל הזכויות שמורות ל"סדנאות המעגל היהודי". אין להעתיק או להשתמש בתכנים ובתמונות ללא אישור בכתב.',
-          accessibilityLink: "הצהרת נגישות",
-          privacyLink: "מדיניות פרטיות",
-          
-          aboutTitle: "סדנאות המעגל היהודי: מחברים מסורת לחוויה",
-          aboutContent: `"סדנאות המעגל היהודי" מזמינות אתכם למסע מרתק ועשיר בעולם המסורת והתרבות היהודית. דרך מגוון רחב של סדנאות יצירה וחוויה, אנו מאפשרים למשתתפים להתחבר לערכי היהדות ולמעגל השנה באופן מוחשי, יצירתי ובלתי אמצעי.<br><br>הפעילות שלנו פרוסה בכל רחבי הארץ ומגיעה לגני ילדים, בתי ספר, מתנ"סים וארגונים, עם התאמה מלאה לכל הגילאים (החל מגיל 3).<br><br><strong>בשורה חשובה למוסדות חינוך:</strong> הסדנאות שלנו מאושרות על ידי משרד החינוך במערכת <strong>גפ"ן</strong>.`,
-          
-          ourWorkshops: "הסדנאות שלנו",
-          contactTitleHome: "לפרטים והזמנת סדנאות",
-          testimonialsTitle: "לקוחות ממליצים",
-          galleryTitle: "גלריית תמונות מהסדנה:",
-          contactTitleWorkshop: "אהבתם את {title}? <br> דברו איתנו!",
-          
-          whatsappBtn: "💬 וואצאפ",
-          phoneBtn: "📞 התקשרו",
-          emailBtn: "✉️ שלחו מייל",
-
-          // סדנאות
-          shofar_title: 'סדנת הכנת שופר: "נוציא לכם קרניים"',
-          shofar_desc: `<b>מהקרן הגולמית ועד לתקיעה המרגשת!</b><br><br>המשתתפים לומדים על חשיבות השופר במסורת ומתנסים בתהליך היצירה המלא.`,
-          
-          matza_title: "סדנת אפיית מצות: למצות את המצה",
-          matza_desc: `<b>חוויה קמחית ומרגשת לקראת חג הפסח!</b><br><br>"המעגל היהודי" מביא אליכם מאפיית מצות ניידת ומקצועית.`,
-          
-          olive_title: 'סדנת הפקת שמן זית: "סדנה מדליקה וחגיגית"',
-          olive_desc: `<b>מחברים בין מסורת עתיקה לחיים המודרניים!</b><br><br>התנסות מעשית בהפקת שמן מהזית ועד לבקבוק.`,
-          
-          stam_title: 'סדנת סת"ם: "סת"ם זה לא סתם"',
-          stam_desc: `<b>דיוק, אומנות ורוחניות בכתיבה אחת!</b><br><br>חשיפה לעולמו המרתק של סופר הסת"ם והתנסות בכתיבה בקולמוס ודיו.`,
-
-          // המלצות
-          testi_1_name: "משפחת כהן",
-          testi_1_text: "סדנת השופר הייתה מדהימה! הילדים חזרו נרגשים.",
-          testi_2_name: "בית ספר 'אלון'",
-          testi_2_text: "פעילות חינוכית, מאורגנת להפליא ומהנה מאוד.",
-
-          // מודלים משפטיים
-          accessibilityHtml: `<h2>הצהרת נגישות</h2><p>זהו אתר למידע על סדנאות המעגל היהודי. אנו פועלים ככל יכולתנו להנגיש...</p>`,
-          privacyHtml: `<h2>מדיניות פרטיות</h2><p>הפרטיות של המבקרים באתר שלנו היא חשובה לנו מאוד...</p>`
-        },
-        en: {
-          siteTitle: "Jewish Circle Workshops",
-          backBtn: "Back to all workshops",
-          switchLangBtn: "עברית",
-          footerRights: '© All rights reserved to "Jewish Circle Workshops". Do not copy or use content and images without written permission.',
-          accessibilityLink: "Accessibility Statement",
-          privacyLink: "Privacy Policy",
-          
-          aboutTitle: "Jewish Circle Workshops: Connecting Tradition to Experience",
-          aboutContent: `"Jewish Circle Workshops" invites you on a fascinating and rich journey into the world of Jewish tradition and culture. Through a wide range of creative and experiential workshops, we enable participants to connect with Jewish values and the cycle of the year in a tangible, creative, and direct way.<br><br>Our activities take place all over the country, reaching kindergartens, schools, community centers, and organizations, fully adapted for all ages (starting from age 3).<br><br><strong>Important notice for educational institutions:</strong> Our workshops are approved by the Ministry of Education in the <strong>Geffen</strong> system.`,
-          
-          ourWorkshops: "Our Workshops",
-          contactTitleHome: "For details and booking",
-          testimonialsTitle: "What Our Clients Say",
-          galleryTitle: "Workshop Image Gallery:",
-          contactTitleWorkshop: "Loved the {title}? <br> Talk to us!",
-          
-          whatsappBtn: "💬 WhatsApp",
-          phoneBtn: "📞 Call Us",
-          emailBtn: "✉️ Email Us",
-
-          // Workshops
-          shofar_title: 'Shofar Making Workshop: "Earning Your Horns"',
-          shofar_desc: `<b>From the raw horn to the exciting blast!</b><br><br>Participants learn about the importance of the Shofar in tradition and experience the full crafting process.`,
-          
-          matza_title: "Matzah Baking Workshop: Experiencing the Matzah",
-          matza_desc: `<b>An exciting, flour-filled experience for Passover!</b><br><br>"The Jewish Circle" brings a mobile, professional Matzah bakery directly to you.`,
-          
-          olive_title: 'Olive Oil Pressing Workshop: "A Festive & Bright Workshop"',
-          olive_desc: `<b>Connecting ancient tradition to modern life!</b><br><br>Hands-on experience in producing oil, from the olive to the bottle.`,
-          
-          stam_title: 'STAM (Scribe) Workshop: "The Art of the Scribe"',
-          stam_desc: `<b>Precision, art, and spirituality in one script!</b><br><br>Exposure to the fascinating world of the STAM scribe, practicing writing with a quill and ink.`,
-
-          // Testimonials
-          testi_1_name: "The Cohen Family",
-          testi_1_text: "The Shofar workshop was amazing! The kids came back thrilled.",
-          testi_2_name: "Alon School",
-          testi_2_text: "Highly educational, wonderfully organized, and very enjoyable activity.",
-
-          // Legal Modals
-          accessibilityHtml: `<h2>Accessibility Statement</h2><p>This website provides information about Jewish Circle Workshops. We do our utmost to make it accessible...</p>`,
-          privacyHtml: `<h2>Privacy Policy</h2><p>The privacy of our website visitors is very important to us...</p>`
-        }
-      };
-
-      /* =========================================================================
-         2. מנגנון i18n וניהול שפה
-         ========================================================================= */
-      // משיכת השפה השמורה או הגדרת עברית כברירת מחדל
-      let currentLang = localStorage.getItem("site_lang") || "he";
-
-      // פונקציית תרגום (מקבילה ל- t בריאקט)
-      function t(key, params = {}) {
-        let text = translations[currentLang][key] || key;
-        // תמיכה בהזרקת משתנים לטקסט (למשל {title})
-        for (const prop in params) {
-          text = text.replace(`{${prop}}`, params[prop]);
-        }
-        return text;
-      }
-
-      // החלפת שפה
-      function toggleLanguage() {
-        currentLang = currentLang === "he" ? "en" : "he";
-        localStorage.setItem("site_lang", currentLang);
-        applyLanguage();
-        
-        // מרנדר מחדש את התוכן הדינמי בהתאם למיקום הנוכחי (דף הבית או סדנה)
-        handleUrlRouting(); 
-      }
-
-      // החלת הגדרות שפה על אלמנטים סטטיים וכיווניות
-      function applyLanguage() {
-        const htmlTag = document.documentElement;
-        htmlTag.setAttribute("lang", currentLang);
-        htmlTag.setAttribute("dir", currentLang === "he" ? "rtl" : "ltr");
-
-        // עדכון כל האלמנטים הסטטיים שיש להם data-i18n
-        document.querySelectorAll("[data-i18n]").forEach(elem => {
-          const key = elem.getAttribute("data-i18n");
-          elem.innerHTML = t(key);
-        });
-      }
-
-
-      /* =========================================================================
-         3. נתונים גולמיים (הטקסטים נמשכים כעת דינמית באמצעות הפונקציה t)
-         ========================================================================= */
-      const workshopsImages = {
-        shofar: { main: "images/shofar/shofarMain.jpg", gallery: ["images/shofar/shofarMain.jpg", "images/shofar/shofarMain.jpg"] },
-        matza: { main: "images/matza/matzaMain.jpg", gallery: ["images/matza/matzaMain.jpg", "images/matza/matzaMain.jpg"] },
-        olive: { main: "images/olive/oliveMain.jpg", gallery: ["images/olive/oliveMain.jpg", "images/olive/oliveMain.jpg"] },
-        stam: { main: "images/stam/stamMain.jpg", gallery: ["images/stam/stamMain.jpg", "images/stam/stamMain.jpg"] }
-      };
-
+      // ====== נתוני אפליקציה (ללא טקסט — הטקסט בא מה-JSON) ======
       const contactInfo = {
         phone: "058-770-6595",
         email: "hasadnaot770@gmail.com",
         whatsapp: "972587706595",
       };
 
+      // סדר הסדנאות + מסלולי תמונות (ללא שינוי)
+      const workshopsMeta = [
+        {
+          id: "shofar",
+          mainImage: "images/shofar/shofarMain.jpg",
+          gallery: [
+            "images/shofar/shofarMain.jpg",
+            "images/shofar/shofarMain.jpg",
+            "images/shofar/shofarMain.jpg",
+            "images/shofar/shofarMain.jpg",
+          ],
+        },
+        {
+          id: "matza",
+          mainImage: "images/matza/matzaMain.jpg",
+          gallery: [
+            "images/matza/matzaMain.jpg",
+            "images/matza/matzaMain.jpg",
+            "images/matza/matzaMain.jpg",
+            "images/matza/matzaMain.jpg",
+          ],
+        },
+        {
+          id: "olive",
+          mainImage: "images/olive/oliveMain.jpg",
+          gallery: [
+            "images/olive/oliveMain.jpg",
+            "images/olive/oliveMain.jpg",
+            "images/olive/oliveMain.jpg",
+            "images/olive/oliveMain.jpg",
+          ],
+        },
+        {
+          id: "stam",
+          mainImage: "images/stam/stamMain.jpg",
+          gallery: [
+            "images/stam/stamMain.jpg",
+            "images/stam/stamMain.jpg",
+            "images/stam/stamMain.jpg",
+            "images/stam/stamMain.jpg",
+          ],
+        },
+      ];
 
-      /* =========================================================================
-         4. פונקציות רינדור DOM
-         ========================================================================= */
+      // ====== עזרים ======
       const contentDiv = document.getElementById("main-content");
-      const backBtn = document.getElementById("back-btn");
+      const backBtn    = document.getElementById("back-btn");
+      const langBtn    = document.getElementById("lang-btn");
 
       function getContactHTML(title) {
         return `
           <div class="contact-section">
             <h2>${title}</h2>
             <div class="contact-buttons">
-              <a href="https://wa.me/${contactInfo.whatsapp}" target="_blank" class="contact-btn btn-whatsapp">${t("whatsappBtn")}</a>
-              <a href="tel:${contactInfo.phone}" class="contact-btn btn-phone">${t("phoneBtn")}</a>
-              <a href="mailto:${contactInfo.email}" class="contact-btn btn-email">${t("emailBtn")}</a>
+              <a href="https://wa.me/${contactInfo.whatsapp}" target="_blank" class="contact-btn btn-whatsapp">${I18n.t('contact.whatsapp')}</a>
+              <a href="tel:${contactInfo.phone}" class="contact-btn btn-phone">${I18n.t('contact.phone')}</a>
+              <a href="mailto:${contactInfo.email}" class="contact-btn btn-email">${I18n.t('contact.email')}</a>
             </div>
           </div>`;
       }
 
+      // ====== דפים ======
       function showHomePage(updateUrl = true) {
         backBtn.style.display = "none";
+        if (updateUrl) window.history.pushState({}, "", window.location.pathname);
 
-        if (updateUrl) {
-          window.history.pushState({}, "", window.location.pathname);
-        }
+        const about = I18n.all().about;
+        const testimonials = I18n.all().testimonials || [];
 
         let html = `
           <section class="about-section">
-            <img src="images/logo.jpg" alt="אודות" class="about-img">
+            <img src="images/logo.jpg" alt="logo" class="about-img">
             <div class="about-text">
-              <h2>${t("aboutTitle")}</h2>
-              <p>${t("aboutContent")}</p>
+              <h2>${about.title}</h2>
+              <p>${about.content}</p>
             </div>
           </section>
-          <h2>${t("ourWorkshops")}</h2><br>
+          <h2>${I18n.t('home.workshopsTitle')}</h2><br>
           <div class="workshops-grid">`;
 
-        // לולאה על מפתחות הסדנאות
-        Object.keys(workshopsImages).forEach((id) => {
+        workshopsMeta.forEach((meta) => {
+          const wt = I18n.all().workshops[meta.id];
           html += `
-            <a href="?workshop=${id}" class="card" onclick="event.preventDefault(); openWorkshop('${id}')" style="text-decoration: none; color: inherit;">
-              <img src="${workshopsImages[id].main}" alt="${t(`${id}_title`)}" class="card-img">
+            <a href="?workshop=${meta.id}" class="card"
+               onclick="event.preventDefault(); openWorkshop('${meta.id}')"
+               style="text-decoration: none; color: inherit;">
+              <img src="${meta.mainImage}" alt="${wt.title}" class="card-img">
               <div class="card-content">
-                <div class="card-title">${t(`${id}_title`)}</div>
-                <div class="card-desc">${t(`${id}_desc`)}</div>
+                <div class="card-title">${wt.title}</div>
+                <div class="card-desc">${wt.description}</div>
               </div>
             </a>`;
         });
 
-        html += "</div>" + getContactHTML(t("contactTitleHome"));
-        
-        // ממליצים
-        html += `<div class="testimonials"><h2>${t("testimonialsTitle")}</h2>`;
-        [1, 2].forEach((num) => {
-          html += `<div class="testimonial-card">"${t(`testi_${num}_text`)}" <br><strong>- ${t(`testi_${num}_name`)}</strong></div>`;
+        html += "</div>" + getContactHTML(I18n.t('home.contactTitle'));
+        html += `<div class="testimonials"><h2>${I18n.t('home.testimonialsTitle')}</h2>`;
+        testimonials.forEach((t) => {
+          html += `<div class="testimonial-card">"${t.text}"<br><strong>- ${t.name}</strong></div>`;
         });
         html += "</div>";
 
@@ -591,31 +522,35 @@
       }
 
       function openWorkshop(id, updateUrl = true) {
-        if (!workshopsImages[id]) return;
+        const meta = workshopsMeta.find((m) => m.id === id);
+        if (!meta) return;
 
+        const wt = I18n.all().workshops[id];
         backBtn.style.display = "block";
+        if (updateUrl) window.history.pushState({ id }, "", "?workshop=" + id);
 
-        if (updateUrl) {
-          window.history.pushState({ id: id }, "", "?workshop=" + id);
-        }
-
-        const workshopTitle = t(`${id}_title`);
         let html = `
-          <h2>${workshopTitle}</h2>
-          <p style="font-size: 18px; margin-bottom: 30px;">${t(`${id}_desc`)}</p>
-          <h3>${t("galleryTitle")}</h3>
+          <h2>${wt.title}</h2>
+          <p style="font-size: 18px; margin-bottom: 30px;">${wt.description}</p>
+          <h3>${I18n.t('workshop.galleryTitle')}</h3>
           <div class="gallery-grid">`;
 
-        workshopsImages[id].gallery.forEach((imgUrl, index) => {
-          html += `<img src="${imgUrl}" alt="${workshopTitle}" class="gallery-img" onclick="openLightbox('${imgUrl}')" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox('${imgUrl}'); }">`;
+        meta.gallery.forEach((imgUrl, index) => {
+          html += `<img
+            src="${imgUrl}"
+            alt="${wt.title} ${index + 1}"
+            class="gallery-img"
+            onclick="openLightbox('${imgUrl}')"
+            tabindex="0"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${imgUrl}');}">`;
         });
 
-        html += "</div>" + getContactHTML(t("contactTitleWorkshop", { title: workshopTitle }));
+        html += "</div>" + getContactHTML(I18n.t('workshop.contactTitle'));
         contentDiv.innerHTML = html;
         window.scrollTo(0, 0);
       }
 
-      /* === פונקציות תמונות (Lightbox) === */
+      // ====== Lightbox ======
       function openLightbox(url) {
         document.getElementById("lightbox-img").src = url;
         document.getElementById("lightbox").style.display = "flex";
@@ -627,10 +562,10 @@
         document.body.style.overflow = "auto";
       }
 
-      /* === פונקציות מודל טקסט משפטי === */
+      // ====== מודל טקסט ======
       function openTextModal(type) {
-        const modalBody = document.getElementById("text-modal-body");
-        modalBody.innerHTML = type === "accessibility" ? t("accessibilityHtml") : t("privacyHtml");
+        const legal = I18n.all().legal;
+        document.getElementById("text-modal-body").innerHTML = legal[type] || "";
         document.getElementById("text-modal").style.display = "flex";
         document.body.style.overflow = "hidden";
       }
@@ -640,24 +575,51 @@
         document.body.style.overflow = "auto";
       }
 
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape") { closeLightbox(); closeTextModal(); }
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { closeLightbox(); closeTextModal(); }
       });
 
+      // ====== Footer ======
+      function updateFooter() {
+        document.getElementById("footer-copyright").textContent  = I18n.t('footer.copyright');
+        document.getElementById("footer-accessibility").textContent = I18n.t('footer.accessibility');
+        document.getElementById("footer-privacy").textContent       = I18n.t('footer.privacy');
+      }
+
+      // ====== ניתוב ======
       function handleUrlRouting() {
-        const urlParams = new URLSearchParams(window.location.search);
-        const workshopId = urlParams.get("workshop");
-        if (workshopId) { openWorkshop(workshopId, false); } 
-        else { showHomePage(false); }
+        const workshopId = new URLSearchParams(window.location.search).get("workshop");
+        if (workshopId) {
+          openWorkshop(workshopId, false);
+        } else {
+          showHomePage(false);
+        }
       }
 
       window.addEventListener("popstate", handleUrlRouting);
 
-      // --- אתחול ראשוני ---
-      applyLanguage(); // הגדרת שפה סטטית וכיווניות
-      handleUrlRouting(); // טעינת התוכן
+      // ====== החלפת שפה ======
+      async function switchLang() {
+        const next = I18n.currentLang() === 'he' ? 'en' : 'he';
+        await I18n.load(next);
+        langBtn.textContent = I18n.t('nav.switchLang');
+        backBtn.textContent = I18n.t('nav.backBtn');
+        updateFooter();
+        handleUrlRouting(); // מרנדר מחדש את הדף הנוכחי
+      }
+
+      // ====== אתחול ======
+      (async () => {
+        const lang = I18n.defaultLang();
+        await I18n.load(lang);
+        langBtn.textContent  = I18n.t('nav.switchLang');
+        backBtn.textContent  = I18n.t('nav.backBtn');
+        updateFooter();
+        handleUrlRouting();
+      })();
     </script>
 
+    <!-- תוסף נגישות -->
     <script src="https://cdn.enable.co.il/licenses/enable-L55077mqtwfc2b4k-0526-81898/init.js"></script>
   </body>
 </html>

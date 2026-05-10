@@ -1,0 +1,66 @@
+{
+  "dir": "ltr",
+  "lang": "en",
+
+  "nav": {
+    "backBtn": "Back to all workshops",
+    "switchLang": "עברית"
+  },
+
+  "about": {
+    "title": "The Jewish Cycle Workshops: Connecting Tradition to Experience",
+    "content": "\"The Jewish Cycle Workshops\" invite you on a fascinating journey into the world of Jewish tradition and culture. Through a wide variety of creative and experiential workshops, we help participants connect to Jewish values and the cycle of the year in a hands-on, creative and direct way.<br><br>Our activities span the entire country, reaching kindergartens, schools, community centers and organizations, fully tailored for all ages (from age 3).<br><br><strong>Important news for educational institutions:</strong> Our workshops are approved by the Ministry of Education through the <strong>Gaf\"an</strong> system."
+  },
+
+  "home": {
+    "workshopsTitle": "Our Workshops",
+    "testimonialsTitle": "What Our Clients Say",
+    "contactTitle": "For details and booking"
+  },
+
+  "workshop": {
+    "galleryTitle": "Photo Gallery:",
+    "contactTitle": "Interested? Get in touch!"
+  },
+
+  "contact": {
+    "whatsapp": "💬 WhatsApp",
+    "phone": "📞 Call us",
+    "email": "✉️ Send email"
+  },
+
+  "footer": {
+    "copyright": "© All rights reserved to \"The Jewish Cycle Workshops\". No copying or use of content and images without written permission.",
+    "accessibility": "Accessibility Statement",
+    "privacy": "Privacy Policy"
+  },
+
+  "workshops": {
+    "shofar": {
+      "title": "Shofar Making Workshop: \"Drawing Out the Horn\"",
+      "description": "<b>From raw horn to an emotional blast!</b><br><br>Participants learn about the significance of the shofar in Jewish tradition and experience the full creation process."
+    },
+    "matza": {
+      "title": "Matza Baking Workshop: Making the Most of Matza",
+      "description": "<b>A floury and memorable experience for Passover!</b><br><br>\"The Jewish Cycle\" brings a professional mobile matza bakery right to you."
+    },
+    "olive": {
+      "title": "Olive Oil Production Workshop: \"A Lit and Festive Workshop\"",
+      "description": "<b>Connecting ancient tradition to modern life!</b><br><br>A hands-on experience producing olive oil from fruit to bottle."
+    },
+    "stam": {
+      "title": "STAM Scribal Arts Workshop: \"STAM is Far from Trivial\"",
+      "description": "<b>Precision, artistry and spirituality in a single stroke!</b><br><br>An introduction to the fascinating world of Torah scribes, with hands-on practice using a quill and ink."
+    }
+  },
+
+  "testimonials": [
+    { "name": "The Cohen Family", "text": "The shofar workshop was amazing! The kids came back so excited." },
+    { "name": "Alon School", "text": "An educational, wonderfully organized and very enjoyable activity." }
+  ],
+
+  "legal": {
+    "accessibility": "<h2>Accessibility Statement</h2><p>This website provides information about The Jewish Cycle Workshops. We work to make our website accessible to people with disabilities in order to promote equality and transparency.</p><h3>What is an accessible website?</h3><p>An accessible website allows a person with a disability to browse with the same level of efficiency and enjoyment as other users, using assistive technologies.</p><h3>Accessibility adjustments</h3><p>This site supports screen readers, keyboard navigation (Tab, Shift+Tab, arrow keys, Enter, Esc), and is optimized for all modern browsers and mobile devices.</p><p>If you encounter any accessibility issue, please contact us at: hasadnaot770@gmail.com</p><p><em>Accessibility statement last updated: 05/05/2026</em></p>",
+    "privacy": "<h2>Privacy Policy</h2><p>The privacy of our visitors is very important to us and we are committed to protecting it.</p><h3>Collection of personal information</h3><p>We may collect information such as: IP address, geographic location, browser type, and contact details you voluntarily provide.</p><h3>Use of personal information</h3><p>Information is used to manage the site, provide service, and send updates upon your request. <strong>We will not share your personal information with third parties without your consent.</strong></p><h3>Use of cookies</h3><p>Our website uses cookies to improve the user experience. You can manage cookie settings in your browser.</p>"
+  }
+}
