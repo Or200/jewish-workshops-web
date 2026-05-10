@@ -9,7 +9,7 @@ const I18n = (() => {
 
   /** טוען קובץ JSON של שפה מה-server */
   async function load(lang) {
-    const res = await fetch(`/locales/${lang}.json`);
+    const res = await fetch(`./locales/${lang}.json`);
     if (!res.ok) throw new Error(`Could not load locale: ${lang}`);
     _translations = await res.json();
     _currentLang = lang;
