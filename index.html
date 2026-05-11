@@ -8,9 +8,8 @@
     <meta
       id="meta-description"
       name="description"
-      content="סדנאות המעגל היהודי - מגוון סדנאות חווייתיות וחינוכיות למעגל השנה"
+      content="סדנאות המעגל היהודי - מגוון סדנאות חווייתיות וחינוכיות למעגל השנה: סדנת שופר, אפיית מצות, שמן זית ועוד. מותאם לגנים, בתי ספר וארגונים, ומאושר במערכת גפן."
     />
-    <link rel="stylesheet" href="css/styles.css" />
   </head>
 
   <body>
@@ -47,6 +46,7 @@
     </main>
 
     <!-- Lightbox -->
+
     <div
       id="lightbox"
       onclick="closeLightbox()"
@@ -70,6 +70,7 @@
     </div>
 
     <!-- מודל טקסט -->
+
     <div
       id="text-modal"
       onclick="closeTextModal()"
@@ -103,6 +104,7 @@
       "
     >
       <p id="footer-copyright"></p>
+
       <a
         href="#"
         onclick="
@@ -113,6 +115,7 @@
         id="footer-accessibility"
       ></a>
       <span id="footer-sep" aria-hidden="true">|</span>
+
       <a
         href="#"
         onclick="
@@ -217,6 +220,7 @@
               <a href="https://wa.me/${contactInfo.whatsapp}" target="_blank" class="contact-btn btn-whatsapp">${I18n.t("contact.whatsapp")}</a>
               <a href="tel:${contactInfo.phone}" class="contact-btn btn-phone">${I18n.t("contact.phone")}</a>
               <a href="mailto:${contactInfo.email}" class="contact-btn btn-email">${I18n.t("contact.email")}</a>
+
             </div>
           </div>`;
       }
@@ -226,15 +230,17 @@
         if (updateUrl)
           window.history.pushState({}, "", buildStateUrl({ workshop: null }));
 
-        const about = I18n.all().about;
-        const testimonials = I18n.all().testimonials || [];
+        if (updateUrl) {
+          window.history.pushState({}, "", window.location.pathname);
+        }
 
         let html = `
           <section class="about-section">
             <img src="images/logo.jpg" alt="${I18n.t("aria.aboutLogo")}" class="about-img">
+
             <div class="about-text">
-              <h2>${about.title}</h2>
-              <p>${about.content}</p>
+              <h2>${aboutMeData.title}</h2>
+              <p>${aboutMeData.content}</p>
             </div>
           </section>
           <h2>${I18n.t("home.workshopsTitle")}</h2><br>
@@ -247,9 +253,10 @@
                onclick="event.preventDefault(); openWorkshop('${meta.id}')"
                style="text-decoration: none; color: inherit;">
               <img src="${meta.mainImage}" alt="${wt.title}" class="card-img">
+
               <div class="card-content">
-                <div class="card-title">${wt.title}</div>
-                <div class="card-desc">${wt.description}</div>
+                <div class="card-title">${workshop.title}</div>
+                <div class="card-desc">${workshop.description}</div>
               </div>
             </a>`;
         });
@@ -260,7 +267,6 @@
           html += `<div class="testimonial-card">"${t.text}"<br><strong>- ${t.name}</strong></div>`;
         });
         html += "</div>";
-
         contentDiv.innerHTML = html;
         window.scrollTo(0, 0);
       }
@@ -278,19 +284,16 @@
           <h2>${wt.title}</h2>
           <p style="font-size: 18px; margin-bottom: 30px;">${wt.description}</p>
           <h3>${I18n.t("workshop.galleryTitle")}</h3>
+=
           <div class="gallery-grid">`;
 
-        meta.gallery.forEach((imgUrl, index) => {
-          html += `<img
-            src="${imgUrl}"
-            alt="${wt.title} ${index + 1}"
-            class="gallery-img"
-            onclick="openLightbox('${imgUrl}')"
-            tabindex="0"
-            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${imgUrl}');}">`;
+        workshop.gallery.forEach((imgUrl, index) => {
+          // נוספה האזנה למקלדת (Enter) כדי לפתוח תמונה
+          html += `<img src="${imgUrl}" alt="תמונה ${index + 1} מתוך סדנת ${workshop.title}" class="gallery-img" onclick="openLightbox('${imgUrl}')" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox('${imgUrl}'); }">`;
         });
 
         html += "</div>" + getContactHTML(I18n.t("workshop.contactTitle"));
+
         contentDiv.innerHTML = html;
         window.scrollTo(0, 0);
       }
@@ -300,11 +303,13 @@
         img.src = url;
         img.alt = I18n.t("aria.lightboxImage");
         document.getElementById("lightbox").style.display = "flex";
+
         document.body.style.overflow = "hidden";
       }
 
       function closeLightbox() {
-        document.getElementById("lightbox").style.display = "none";
+        const lightbox = document.getElementById("lightbox");
+        lightbox.style.display = "none";
         document.body.style.overflow = "auto";
       }
 
@@ -317,8 +322,9 @@
       }
 
       function closeTextModal() {
-        document.getElementById("text-modal").style.display = "none";
-        document.body.style.overflow = "auto";
+        const modal = document.getElementById("text-modal");
+        modal.style.display = "none";
+        document.body.style.overflow = "auto"; // מחזיר גלילה לאתר
       }
 
       document.addEventListener("keydown", (e) => {
@@ -393,6 +399,7 @@
       })();
     </script>
 
+    =
     <script src="https://cdn.enable.co.il/licenses/enable-L55077mqtwfc2b4k-0526-81898/init.js"></script>
   </body>
 </html>
