@@ -4,383 +4,89 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>סדנאות המעגל היהודי</title>
-    <link rel="icon" type="image/x-icon" href="/images/logo.jpg" />
+    <link rel="icon" type="image/x-icon" href="images/logo.jpg" />
     <meta
+      id="meta-description"
       name="description"
       content="סדנאות המעגל היהודי - מגוון סדנאות חווייתיות וחינוכיות למעגל השנה"
     />
-    <style>
-      :root {
-        --primary-color: #2c3e50;
-        --text-color: #333;
-        --bg-color: #f9f9f9;
-      }
-
-      body {
-        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-        margin: 0;
-        padding: 0;
-        background-color: var(--bg-color);
-        color: var(--text-color);
-      }
-
-      :focus-visible {
-        outline: 3px solid #34b7f1;
-        outline-offset: 2px;
-      }
-
-      header {
-        background-color: white;
-        padding: 20px;
-        text-align: center;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-        position: sticky;
-        top: 0;
-        z-index: 100;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-      }
-
-      h1, h2, h3 {
-        margin: 0;
-        color: var(--primary-color);
-      }
-
-      .container {
-        max-width: 1200px;
-        margin: 0 auto;
-        padding: 40px 20px;
-      }
-
-      button {
-        cursor: pointer;
-      }
-
-      /* === כפתורי הדר === */
-      .header-actions {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
-      }
-
-      #back-btn {
-        display: none;
-        padding: 10px 20px;
-        background-color: var(--primary-color);
-        color: white;
-        border: none;
-        border-radius: 5px;
-        font-size: 16px;
-      }
-
-      /* כפתור החלפת שפה */
-      #lang-btn {
-        padding: 8px 16px;
-        background-color: transparent;
-        color: var(--primary-color);
-        border: 2px solid var(--primary-color);
-        border-radius: 5px;
-        font-size: 15px;
-        font-weight: bold;
-        transition: background-color 0.2s, color 0.2s;
-      }
-
-      #lang-btn:hover {
-        background-color: var(--primary-color);
-        color: white;
-      }
-
-      /* === קלפי סדנאות === */
-      .workshops-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-        gap: 30px;
-        margin-bottom: 50px;
-      }
-
-      .card {
-        background: white;
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-        transition: transform 0.3s ease;
-        cursor: pointer;
-      }
-
-      .card:hover {
-        transform: translateY(-5px);
-      }
-
-      .card-img {
-        width: 100%;
-        height: 220px;
-        object-fit: cover;
-      }
-
-      .card-content {
-        padding: 20px;
-      }
-
-      .card-title {
-        font-size: 22px;
-        margin-bottom: 10px;
-        font-weight: bold;
-      }
-
-      .card-desc {
-        font-size: 16px;
-        color: #666;
-        line-height: 1.5;
-      }
-
-      /* === אודות === */
-      .about-section {
-        display: flex;
-        align-items: center;
-        gap: 40px;
-        margin-bottom: 60px;
-        background: white;
-        padding: 30px;
-        border-radius: 12px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      }
-
-      .about-img {
-        width: 250px;
-        height: 250px;
-        border-radius: 50%;
-        object-fit: cover;
-        flex-shrink: 0;
-      }
-
-      .about-text h2 {
-        margin-bottom: 15px;
-      }
-
-      .about-text p {
-        font-size: 18px;
-        line-height: 1.6;
-        color: #555;
-      }
-
-      @media (max-width: 768px) {
-        .about-section {
-          flex-direction: column;
-          text-align: center;
-        }
-        .about-img {
-          width: 180px;
-          height: 180px;
-        }
-        header h1 {
-          font-size: 18px;
-        }
-      }
-
-      /* === גלריה === */
-      .gallery-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 15px;
-        margin-top: 20px;
-      }
-
-      .gallery-img {
-        width: 100%;
-        height: 200px;
-        object-fit: cover;
-        border-radius: 8px;
-        cursor: zoom-in;
-      }
-
-      /* === Lightbox === */
-      #lightbox {
-        display: none;
-        position: fixed;
-        z-index: 1000;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.9);
-        justify-content: center;
-        align-items: center;
-        flex-direction: column;
-      }
-
-      #lightbox-img {
-        max-width: 90%;
-        max-height: 80%;
-        border-radius: 5px;
-        box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
-      }
-
-      .close-lightbox {
-        position: absolute;
-        top: 20px;
-        right: 20px;
-        color: white;
-        font-size: 40px;
-        font-weight: bold;
-        cursor: pointer;
-        padding: 10px;
-        background: transparent;
-        border: none;
-      }
-
-      /* === מודל טקסט === */
-      #text-modal {
-        display: none;
-        position: fixed;
-        z-index: 1001;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background-color: rgba(0, 0, 0, 0.7);
-        justify-content: center;
-        align-items: center;
-        padding: 20px;
-        box-sizing: border-box;
-      }
-
-      .text-modal-content {
-        background-color: white;
-        padding: 40px;
-        border-radius: 12px;
-        max-width: 800px;
-        width: 100%;
-        max-height: 85vh;
-        overflow-y: auto;
-        position: relative;
-        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
-        line-height: 1.6;
-      }
-
-      .close-text-modal {
-        position: sticky;
-        top: -20px;
-        float: left;
-        font-size: 32px;
-        font-weight: bold;
-        cursor: pointer;
-        color: #333;
-        background: white;
-        border-radius: 50%;
-        border: none;
-        width: 40px;
-        height: 40px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-      }
-
-      .close-text-modal:hover {
-        background: #f1f1f1;
-      }
-
-      .text-modal-content h2 {
-        margin-top: 0;
-        border-bottom: 2px solid var(--primary-color);
-        padding-bottom: 10px;
-        margin-bottom: 20px;
-      }
-
-      .text-modal-content h3 {
-        margin-top: 25px;
-        margin-bottom: 10px;
-        font-size: 18px;
-      }
-
-      /* === צור קשר === */
-      .contact-section {
-        background: white;
-        padding: 40px 20px;
-        border-radius: 12px;
-        text-align: center;
-        margin-top: 40px;
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      }
-
-      .contact-buttons {
-        display: flex;
-        justify-content: center;
-        gap: 20px;
-        margin-top: 20px;
-        flex-wrap: wrap;
-      }
-
-      .contact-btn {
-        padding: 15px 30px;
-        border-radius: 30px;
-        text-decoration: none;
-        color: white;
-        font-weight: bold;
-        font-size: 18px;
-        transition: opacity 0.3s;
-      }
-
-      .contact-btn:hover {
-        opacity: 0.8;
-      }
-
-      .btn-whatsapp { background-color: #25d366; }
-      .btn-phone    { background-color: #34b7f1; }
-      .btn-email    { background-color: #ea4335; }
-
-      /* === ממליצים === */
-      .testimonials {
-        margin-top: 60px;
-      }
-
-      .testimonial-card {
-        background: white;
-        padding: 20px;
-        border-radius: 8px;
-        border-right: 4px solid var(--primary-color);
-        margin-bottom: 15px;
-        font-style: italic;
-      }
-
-      /* מסך טעינה */
-      #loading {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        height: 60vh;
-        font-size: 20px;
-        color: #999;
-      }
-    </style>
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
 
   <body>
     <header>
-      <h1>סדנאות המעגל היהודי</h1>
+      <div class="header-brand">
+        <a
+          class="header-home-link"
+          href="./"
+          onclick="
+            event.preventDefault();
+            showHomePage();
+          "
+          title=""
+        >
+          <img
+            class="header-logo"
+            id="header-logo-img"
+            src="images/logo.jpg"
+            alt=""
+            width="52"
+            height="52"
+          />
+          <h1 id="site-title">סדנאות המעגל היהודי</h1>
+        </a>
+      </div>
       <div class="header-actions">
-        <button id="back-btn" onclick="showHomePage()">...</button>
-        <button id="lang-btn" onclick="switchLang()">English</button>
+        <button type="button" id="back-btn" onclick="showHomePage()">…</button>
+        <button type="button" id="lang-btn" onclick="switchLang()">…</button>
       </div>
     </header>
 
     <main class="container" id="main-content">
-      <div id="loading">טוען...</div>
+      <div id="loading">…</div>
     </main>
 
     <!-- Lightbox -->
-    <div id="lightbox" onclick="closeLightbox()" role="dialog" aria-modal="true">
-      <button class="close-lightbox" aria-label="Close">&times;</button>
+    <div
+      id="lightbox"
+      onclick="closeLightbox()"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+    >
+      <button
+        type="button"
+        class="close-lightbox"
+        id="btn-close-lightbox"
+        aria-label=""
+        onclick="
+          event.stopPropagation();
+          closeLightbox();
+        "
+      >
+        &times;
+      </button>
       <img id="lightbox-img" src="" alt="" />
     </div>
 
     <!-- מודל טקסט -->
-    <div id="text-modal" onclick="closeTextModal()" role="dialog" aria-modal="true">
+    <div
+      id="text-modal"
+      onclick="closeTextModal()"
+      role="dialog"
+      aria-modal="true"
+      aria-label=""
+    >
       <div class="text-modal-content" onclick="event.stopPropagation()">
-        <button class="close-text-modal" onclick="closeTextModal()">&times;</button>
+        <button
+          type="button"
+          class="close-text-modal"
+          id="btn-close-text-modal"
+          onclick="closeTextModal()"
+          aria-label=""
+        >
+          &times;
+        </button>
         <div id="text-modal-body"></div>
       </div>
     </div>
@@ -397,109 +103,147 @@
       "
     >
       <p id="footer-copyright"></p>
-      <a href="#" onclick="openTextModal('accessibility'); return false;"
+      <a
+        href="#"
+        onclick="
+          openTextModal('accessibility');
+          return false;
+        "
         style="color: #2c3e50; text-decoration: underline; margin: 0 10px"
-        id="footer-accessibility"></a>
-      |
-      <a href="#" onclick="openTextModal('privacy'); return false;"
+        id="footer-accessibility"
+      ></a>
+      <span id="footer-sep" aria-hidden="true">|</span>
+      <a
+        href="#"
+        onclick="
+          openTextModal('privacy');
+          return false;
+        "
         style="color: #2c3e50; text-decoration: underline; margin: 0 10px"
-        id="footer-privacy"></a>
+        id="footer-privacy"
+      ></a>
     </footer>
 
-    <!-- קודם i18n, אחר-כך הלוגיקה -->
-    <script src="/i18n.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/workshops-data.js"></script>
     <script>
-      // ====== נתוני אפליקציה (ללא טקסט — הטקסט בא מה-JSON) ======
       const contactInfo = {
         phone: "058-770-6595",
         email: "hasadnaot770@gmail.com",
         whatsapp: "972587706595",
       };
 
-      // סדר הסדנאות + מסלולי תמונות (ללא שינוי)
-      const workshopsMeta = [
-        {
-          id: "shofar",
-          mainImage: "images/shofar/shofarMain.jpg",
-          gallery: [
-            "images/shofar/shofarMain.jpg",
-            "images/shofar/shofarMain.jpg",
-            "images/shofar/shofarMain.jpg",
-            "images/shofar/shofarMain.jpg",
-          ],
-        },
-        {
-          id: "matza",
-          mainImage: "images/matza/matzaMain.jpg",
-          gallery: [
-            "images/matza/matzaMain.jpg",
-            "images/matza/matzaMain.jpg",
-            "images/matza/matzaMain.jpg",
-            "images/matza/matzaMain.jpg",
-          ],
-        },
-        {
-          id: "olive",
-          mainImage: "images/olive/oliveMain.jpg",
-          gallery: [
-            "images/olive/oliveMain.jpg",
-            "images/olive/oliveMain.jpg",
-            "images/olive/oliveMain.jpg",
-            "images/olive/oliveMain.jpg",
-          ],
-        },
-        {
-          id: "stam",
-          mainImage: "images/stam/stamMain.jpg",
-          gallery: [
-            "images/stam/stamMain.jpg",
-            "images/stam/stamMain.jpg",
-            "images/stam/stamMain.jpg",
-            "images/stam/stamMain.jpg",
-          ],
-        },
-      ];
+      function workshopCopy(meta) {
+        const w = I18n.all().workshops?.[meta.id];
+        return w || { title: meta.id, description: "" };
+      }
 
-      // ====== עזרים ======
+      function getWorkshop(id) {
+        return (window.WORKSHOP_CONFIG || []).find((w) => w.id === id);
+      }
+
+      function buildStateUrl({ workshop } = {}) {
+        const url = new URL(window.location.href);
+        url.searchParams.set("lang", I18n.currentLang());
+        if (workshop) url.searchParams.set("workshop", workshop);
+        else url.searchParams.delete("workshop");
+        return url.pathname + url.search + url.hash;
+      }
+
+      function syncLangInUrlIfMissing() {
+        const p = new URLSearchParams(window.location.search);
+        if (p.get("lang") === I18n.currentLang()) return;
+        const w = p.get("workshop");
+        const keepW = w && getWorkshop(w) ? w : null;
+        window.history.replaceState({}, "", buildStateUrl({ workshop: keepW }));
+      }
+
+      async function applyLangFromUrlIfNeeded() {
+        const params = new URLSearchParams(window.location.search);
+        const urlLang = params.get("lang");
+        const supported = I18n.supportedLangs();
+        if (
+          urlLang &&
+          supported.includes(urlLang) &&
+          urlLang !== I18n.currentLang()
+        ) {
+          await I18n.load(urlLang);
+          updateChrome();
+          langBtn.textContent = I18n.t("nav.switchLang");
+          backBtn.textContent = I18n.t("nav.backBtn");
+          updateFooter();
+        }
+      }
+
       const contentDiv = document.getElementById("main-content");
-      const backBtn    = document.getElementById("back-btn");
-      const langBtn    = document.getElementById("lang-btn");
+      const backBtn = document.getElementById("back-btn");
+      const langBtn = document.getElementById("lang-btn");
+      const loadingEl = document.getElementById("loading");
+
+      function updateChrome() {
+        document.title = I18n.t("site.pageTitle");
+        const meta = document.getElementById("meta-description");
+        if (meta) meta.setAttribute("content", I18n.t("site.metaDescription"));
+
+        document.getElementById("site-title").textContent = I18n.t("nav.title");
+        document.querySelectorAll(".header-home-link").forEach((el) => {
+          el.title = I18n.t("nav.title");
+        });
+
+        const hLogo = document.getElementById("header-logo-img");
+        if (hLogo) hLogo.alt = I18n.t("aria.siteLogo");
+
+        if (loadingEl) loadingEl.textContent = I18n.t("ui.loading");
+
+        const sep = document.getElementById("footer-sep");
+        if (sep) sep.textContent = I18n.t("ui.footerSeparator");
+
+        const lb = document.getElementById("lightbox");
+        if (lb) lb.setAttribute("aria-label", I18n.t("aria.lightbox"));
+        const bLb = document.getElementById("btn-close-lightbox");
+        if (bLb) bLb.setAttribute("aria-label", I18n.t("aria.closeLightbox"));
+
+        const tm = document.getElementById("text-modal");
+        if (tm) tm.setAttribute("aria-label", I18n.t("aria.textModal"));
+        const bTm = document.getElementById("btn-close-text-modal");
+        if (bTm) bTm.setAttribute("aria-label", I18n.t("aria.closeTextModal"));
+      }
 
       function getContactHTML(title) {
         return `
           <div class="contact-section">
             <h2>${title}</h2>
             <div class="contact-buttons">
-              <a href="https://wa.me/${contactInfo.whatsapp}" target="_blank" class="contact-btn btn-whatsapp">${I18n.t('contact.whatsapp')}</a>
-              <a href="tel:${contactInfo.phone}" class="contact-btn btn-phone">${I18n.t('contact.phone')}</a>
-              <a href="mailto:${contactInfo.email}" class="contact-btn btn-email">${I18n.t('contact.email')}</a>
+              <a href="https://wa.me/${contactInfo.whatsapp}" target="_blank" class="contact-btn btn-whatsapp">${I18n.t("contact.whatsapp")}</a>
+              <a href="tel:${contactInfo.phone}" class="contact-btn btn-phone">${I18n.t("contact.phone")}</a>
+              <a href="mailto:${contactInfo.email}" class="contact-btn btn-email">${I18n.t("contact.email")}</a>
             </div>
           </div>`;
       }
 
-      // ====== דפים ======
       function showHomePage(updateUrl = true) {
         backBtn.style.display = "none";
-        if (updateUrl) window.history.pushState({}, "", window.location.pathname);
+        if (updateUrl)
+          window.history.pushState({}, "", buildStateUrl({ workshop: null }));
 
         const about = I18n.all().about;
         const testimonials = I18n.all().testimonials || [];
 
         let html = `
           <section class="about-section">
-            <img src="images/logo.jpg" alt="logo" class="about-img">
+            <img src="images/logo.jpg" alt="${I18n.t("aria.aboutLogo")}" class="about-img">
             <div class="about-text">
               <h2>${about.title}</h2>
               <p>${about.content}</p>
             </div>
           </section>
-          <h2>${I18n.t('home.workshopsTitle')}</h2><br>
+          <h2>${I18n.t("home.workshopsTitle")}</h2><br>
           <div class="workshops-grid">`;
 
-        workshopsMeta.forEach((meta) => {
-          const wt = I18n.all().workshops[meta.id];
+        (window.WORKSHOP_CONFIG || []).forEach((meta) => {
+          const wt = workshopCopy(meta);
           html += `
-            <a href="?workshop=${meta.id}" class="card"
+            <a href="${buildStateUrl({ workshop: meta.id })}" class="card"
                onclick="event.preventDefault(); openWorkshop('${meta.id}')"
                style="text-decoration: none; color: inherit;">
               <img src="${meta.mainImage}" alt="${wt.title}" class="card-img">
@@ -510,8 +254,8 @@
             </a>`;
         });
 
-        html += "</div>" + getContactHTML(I18n.t('home.contactTitle'));
-        html += `<div class="testimonials"><h2>${I18n.t('home.testimonialsTitle')}</h2>`;
+        html += "</div>" + getContactHTML(I18n.t("home.contactTitle"));
+        html += `<div class="testimonials"><h2>${I18n.t("home.testimonialsTitle")}</h2>`;
         testimonials.forEach((t) => {
           html += `<div class="testimonial-card">"${t.text}"<br><strong>- ${t.name}</strong></div>`;
         });
@@ -522,17 +266,18 @@
       }
 
       function openWorkshop(id, updateUrl = true) {
-        const meta = workshopsMeta.find((m) => m.id === id);
+        const meta = getWorkshop(id);
         if (!meta) return;
 
-        const wt = I18n.all().workshops[id];
+        const wt = workshopCopy(meta);
         backBtn.style.display = "block";
-        if (updateUrl) window.history.pushState({ id }, "", "?workshop=" + id);
+        if (updateUrl)
+          window.history.pushState({ id }, "", buildStateUrl({ workshop: id }));
 
         let html = `
           <h2>${wt.title}</h2>
           <p style="font-size: 18px; margin-bottom: 30px;">${wt.description}</p>
-          <h3>${I18n.t('workshop.galleryTitle')}</h3>
+          <h3>${I18n.t("workshop.galleryTitle")}</h3>
           <div class="gallery-grid">`;
 
         meta.gallery.forEach((imgUrl, index) => {
@@ -545,14 +290,15 @@
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox('${imgUrl}');}">`;
         });
 
-        html += "</div>" + getContactHTML(I18n.t('workshop.contactTitle'));
+        html += "</div>" + getContactHTML(I18n.t("workshop.contactTitle"));
         contentDiv.innerHTML = html;
         window.scrollTo(0, 0);
       }
 
-      // ====== Lightbox ======
       function openLightbox(url) {
-        document.getElementById("lightbox-img").src = url;
+        const img = document.getElementById("lightbox-img");
+        img.src = url;
+        img.alt = I18n.t("aria.lightboxImage");
         document.getElementById("lightbox").style.display = "flex";
         document.body.style.overflow = "hidden";
       }
@@ -562,10 +308,10 @@
         document.body.style.overflow = "auto";
       }
 
-      // ====== מודל טקסט ======
       function openTextModal(type) {
         const legal = I18n.all().legal;
-        document.getElementById("text-modal-body").innerHTML = legal[type] || "";
+        document.getElementById("text-modal-body").innerHTML =
+          legal[type] || "";
         document.getElementById("text-modal").style.display = "flex";
         document.body.style.overflow = "hidden";
       }
@@ -576,50 +322,77 @@
       }
 
       document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") { closeLightbox(); closeTextModal(); }
+        if (e.key === "Escape") {
+          closeLightbox();
+          closeTextModal();
+        }
       });
 
-      // ====== Footer ======
       function updateFooter() {
-        document.getElementById("footer-copyright").textContent  = I18n.t('footer.copyright');
-        document.getElementById("footer-accessibility").textContent = I18n.t('footer.accessibility');
-        document.getElementById("footer-privacy").textContent       = I18n.t('footer.privacy');
+        document.getElementById("footer-copyright").textContent =
+          I18n.t("footer.copyright");
+        document.getElementById("footer-accessibility").textContent = I18n.t(
+          "footer.accessibility",
+        );
+        document.getElementById("footer-privacy").textContent =
+          I18n.t("footer.privacy");
       }
 
-      // ====== ניתוב ======
       function handleUrlRouting() {
-        const workshopId = new URLSearchParams(window.location.search).get("workshop");
-        if (workshopId) {
+        const workshopId = new URLSearchParams(window.location.search).get(
+          "workshop",
+        );
+        if (workshopId && getWorkshop(workshopId)) {
           openWorkshop(workshopId, false);
         } else {
           showHomePage(false);
         }
       }
 
-      window.addEventListener("popstate", handleUrlRouting);
+      window.addEventListener("popstate", async () => {
+        await applyLangFromUrlIfNeeded();
+        handleUrlRouting();
+      });
 
-      // ====== החלפת שפה ======
       async function switchLang() {
-        const next = I18n.currentLang() === 'he' ? 'en' : 'he';
+        const supported = I18n.supportedLangs();
+        const cur = I18n.currentLang();
+        const idx = supported.indexOf(cur);
+        const next = supported[(idx + 1) % supported.length];
         await I18n.load(next);
-        langBtn.textContent = I18n.t('nav.switchLang');
-        backBtn.textContent = I18n.t('nav.backBtn');
+        updateChrome();
+        langBtn.textContent = I18n.t("nav.switchLang");
+        backBtn.textContent = I18n.t("nav.backBtn");
         updateFooter();
-        handleUrlRouting(); // מרנדר מחדש את הדף הנוכחי
+        const workshopId = new URLSearchParams(window.location.search).get(
+          "workshop",
+        );
+        const keepW = workshopId && getWorkshop(workshopId) ? workshopId : null;
+        window.history.replaceState({}, "", buildStateUrl({ workshop: keepW }));
+        handleUrlRouting();
       }
 
-      // ====== אתחול ======
       (async () => {
-        const lang = I18n.defaultLang();
-        await I18n.load(lang);
-        langBtn.textContent  = I18n.t('nav.switchLang');
-        backBtn.textContent  = I18n.t('nav.backBtn');
-        updateFooter();
-        handleUrlRouting();
+        try {
+          await I18n.ensureBundle();
+          const lang = I18n.pickInitialLang();
+          await I18n.load(lang);
+          syncLangInUrlIfMissing();
+          updateChrome();
+          langBtn.textContent = I18n.t("nav.switchLang");
+          backBtn.textContent = I18n.t("nav.backBtn");
+          updateFooter();
+          handleUrlRouting();
+        } catch (e) {
+          console.error(e);
+          if (loadingEl) {
+            loadingEl.textContent =
+              "Could not load locales/manifest.json or locales/*.json — לא ניתן לטעון תרגומים.";
+          }
+        }
       })();
     </script>
 
-    <!-- תוסף נגישות -->
     <script src="https://cdn.enable.co.il/licenses/enable-L55077mqtwfc2b4k-0526-81898/init.js"></script>
   </body>
 </html>

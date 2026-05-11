@@ -1,0 +1,82 @@
+{
+  "dir": "ltr",
+  "lang": "en",
+  "site": {
+    "pageTitle": "The Jewish Cycle Workshops",
+    "metaDescription": "The Jewish Cycle Workshops — experiential and educational workshops for the Jewish year, across Israel."
+  },
+  "ui": {
+    "loading": "Loading…",
+    "footerSeparator": "|",
+    "errorLoad": "Could not load the locale file. Make sure locales/en.json is available on the server."
+  },
+  "aria": {
+    "siteLogo": "The Jewish Cycle Workshops logo",
+    "lightbox": "Enlarged image view",
+    "closeLightbox": "Close enlarged image",
+    "lightboxImage": "Enlarged view",
+    "textModal": "Information dialog",
+    "closeTextModal": "Close dialog",
+    "aboutLogo": "The Jewish Cycle Workshops logo"
+  },
+  "nav": {
+    "title": "The Jewish Cycle Workshops",
+    "backBtn": "Back to all workshops",
+    "switchLang": "עברית"
+  },
+  "about": {
+    "title": "The Jewish Cycle Workshops: Connecting Tradition to Experience",
+    "content": "\"The Jewish Cycle Workshops\" invite you on a fascinating journey into the world of Jewish tradition and culture. Through a wide variety of creative and experiential workshops, we help participants connect to Jewish values and the cycle of the year in a hands-on, creative and direct way.<br><br>Our activities span the entire country, reaching kindergartens, schools, community centers and organizations, fully tailored for all ages (from age 3).<br><br><strong>Important news for educational institutions:</strong> Our workshops are approved by the Ministry of Education through the <strong>Gaf\"an</strong> system."
+  },
+  "home": {
+    "workshopsTitle": "Our Workshops",
+    "testimonialsTitle": "What Our Clients Say",
+    "contactTitle": "For details and booking"
+  },
+  "workshop": {
+    "galleryTitle": "Photo Gallery:",
+    "contactTitle": "Interested? Get in touch!"
+  },
+  "contact": {
+    "whatsapp": "💬 WhatsApp",
+    "phone": "📞 Call us",
+    "email": "✉️ Send email"
+  },
+  "footer": {
+    "copyright": "© All rights reserved to \"The Jewish Cycle Workshops\". No copying or use of content and images without written permission.",
+    "accessibility": "Accessibility Statement",
+    "privacy": "Privacy Policy"
+  },
+  "testimonials": [
+    {
+      "name": "The Cohen Family",
+      "text": "The shofar workshop was amazing! The kids came back so excited."
+    },
+    {
+      "name": "Alon School",
+      "text": "An educational, wonderfully organized and very enjoyable activity."
+    }
+  ],
+  "legal": {
+    "accessibility": "<h2>Accessibility Statement</h2><p>We are committed to making the website of Sdot HaMaagal HaYehudi accessible to people with disabilities, in recognition of the right to equality, dignity, comfort, and independence in using the website.</p><h3>Website Accessibility</h3><p>Accessibility adjustments have been implemented on this website in accordance with applicable standards, as far as possible, and in accordance with the Equal Rights for Persons with Disabilities Regulations (Accessibility Adjustments to Services), 2013, and the Israeli Standard SI 5568 based on WCAG 2.1 Level AA guidelines.</p><p>The website is adapted for use with common browsers and mobile devices.</p><h3>Accessibility Adjustments Implemented</h3><p>- Clear headings and proper content hierarchy<br>- Keyboard navigation support<br>- Color contrast adjustments<br>- Alternative text added to meaningful images<br>- Screen reader compatibility</p><h3>Accessibility Limitations</h3><p>Despite our efforts to make all pages accessible, some parts of the website or third-party content such as plugins, documents, or embedded videos may not be fully accessible. We continue to work on improving accessibility as much as possible.</p><h3>Accessibility Coordinator</h3><p>Name: Yossi<br>Email: hasadnaot770@gmail.com</p><h3>Contact for Accessibility Issues</h3><p>If you encounter any accessibility issues or require further assistance, you may contact the accessibility coordinator using the email above.</p><p><em>Last updated: 11/05/2026</em></p>",
+    "privacy": "<h2>Privacy Policy</h2><p>The privacy of our visitors is very important to us and we are committed to protecting it.</p><h3>Collection of personal information</h3><p>We may collect information such as: IP address, geographic location, browser type, and contact details you voluntarily provide.</p><h3>Use of personal information</h3><p>Information is used to manage the site, provide service, and send updates upon your request. <strong>We will not share your personal information with third parties without your consent.</strong></p><h3>Use of cookies</h3><p>Our website uses cookies to improve the user experience. You can manage cookie settings in your browser.</p>"
+  },
+  "workshops": {
+    "shofar": {
+      "title": "Shofar Making Workshop: \"Drawing Out the Horn\"",
+      "description": "<b>From raw horn to an emotional blast!</b><br><br>Participants learn about the significance of the shofar in Jewish tradition and experience the full creation process."
+    },
+    "matza": {
+      "title": "Matza Baking Workshop: Making the Most of Matza",
+      "description": "<b>A floury and memorable experience for Passover!</b><br><br>\"The Jewish Cycle\" brings a professional mobile matza bakery right to you."
+    },
+    "olive": {
+      "title": "Olive Oil Production Workshop: \"A Lit and Festive Workshop\"",
+      "description": "<b>Connecting ancient tradition to modern life!</b><br><br>A hands-on experience producing olive oil from fruit to bottle."
+    },
+    "stam": {
+      "title": "STAM Scribal Arts Workshop: \"STAM is Far from Trivial\"",
+      "description": "<b>Precision, artistry and spirituality in a single stroke!</b><br><br>An introduction to the fascinating world of Torah scribes, with hands-on practice using a quill and ink."
+    }
+  }
+}
