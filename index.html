@@ -10,6 +10,7 @@
       name="description"
       content="סדנאות המעגל היהודי - מגוון סדנאות חווייתיות וחינוכיות למעגל השנה: סדנת שופר, אפיית מצות, שמן זית ועוד. מותאם לגנים, בתי ספר וארגונים, ומאושר במערכת גפן."
     />
+    <link rel="stylesheet" href="css/styles.css" />
   </head>
 
   <body>
@@ -230,9 +231,8 @@
         if (updateUrl)
           window.history.pushState({}, "", buildStateUrl({ workshop: null }));
 
-        if (updateUrl) {
-          window.history.pushState({}, "", window.location.pathname);
-        }
+        const aboutMeData = I18n.all().about;
+        const testimonials = I18n.all().testimonials || [];
 
         let html = `
           <section class="about-section">
@@ -255,8 +255,8 @@
               <img src="${meta.mainImage}" alt="${wt.title}" class="card-img">
 
               <div class="card-content">
-                <div class="card-title">${workshop.title}</div>
-                <div class="card-desc">${workshop.description}</div>
+                <div class="card-title">${wt.title}</div>
+                <div class="card-desc">${wt.description}</div>
               </div>
             </a>`;
         });
@@ -284,12 +284,11 @@
           <h2>${wt.title}</h2>
           <p style="font-size: 18px; margin-bottom: 30px;">${wt.description}</p>
           <h3>${I18n.t("workshop.galleryTitle")}</h3>
-=
           <div class="gallery-grid">`;
 
-        workshop.gallery.forEach((imgUrl, index) => {
+        meta.gallery.forEach((imgUrl, index) => {
           // נוספה האזנה למקלדת (Enter) כדי לפתוח תמונה
-          html += `<img src="${imgUrl}" alt="תמונה ${index + 1} מתוך סדנת ${workshop.title}" class="gallery-img" onclick="openLightbox('${imgUrl}')" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox('${imgUrl}'); }">`;
+          html += `<img src="${imgUrl}" alt="תמונה ${index + 1} מתוך סדנת ${wt.title}" class="gallery-img" onclick="openLightbox('${imgUrl}')" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox('${imgUrl}'); }">`;
         });
 
         html += "</div>" + getContactHTML(I18n.t("workshop.contactTitle"));
@@ -399,7 +398,6 @@
       })();
     </script>
 
-    =
     <script src="https://cdn.enable.co.il/licenses/enable-L55077mqtwfc2b4k-0526-81898/init.js"></script>
   </body>
 </html>
