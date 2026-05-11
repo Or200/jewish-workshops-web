@@ -46,8 +46,6 @@
       <div id="loading">…</div>
     </main>
 
-    <!-- Lightbox -->
-
     <div
       id="lightbox"
       onclick="closeLightbox()"
@@ -69,8 +67,6 @@
       </button>
       <img id="lightbox-img" src="" alt="" />
     </div>
-
-    <!-- מודל טקסט -->
 
     <div
       id="text-modal"
@@ -287,7 +283,6 @@
           <div class="gallery-grid">`;
 
         meta.gallery.forEach((imgUrl, index) => {
-          // נוספה האזנה למקלדת (Enter) כדי לפתוח תמונה
           html += `<img src="${imgUrl}" alt="תמונה ${index + 1} מתוך סדנת ${wt.title}" class="gallery-img" onclick="openLightbox('${imgUrl}')" tabindex="0" onkeydown="if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openLightbox('${imgUrl}'); }">`;
         });
 
